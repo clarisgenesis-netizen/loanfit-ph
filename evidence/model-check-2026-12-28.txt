@@ -1,0 +1,6 @@
+Model access check, 2026-12-28
+Command: uv run python -m scripts.check_model
+Model: gpt-6-luna
+Answer: Model check OK
+Latency: 5478 ms
+Tokens in/out: 13 / 7
