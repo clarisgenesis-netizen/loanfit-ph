@@ -1,0 +1,57 @@
+﻿
+A. Employee, 45, house
+  [OK] BDO: Fits published limits
+  [OK] Security Bank: Fits published limits
+  [OK] RCBC: Fits published limits
+  [OK] EastWest: Fits, with limits to confirm
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] BPI: Fits, with limits to confirm
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] PSBank: Fits, with limits to confirm
+       Age at maturity (not published): No published limit found. Confirm with the bank.
+       Income (not published): No published limit found. Confirm with the bank.
+       Tenure (not published): No published limit found. Confirm with the bank.
+
+B. Self-employed, 48, condo
+  [OK] BDO: Does not fit
+       Loan amount (not published): No published limit found. Confirm with the bank.
+       Loan term (fail): 20 years is over the maximum of 15.
+  [OK] Security Bank: Does not fit
+       Age at maturity (fail): Age 48 plus a 20-year term is 68, over the limit of 65. A term of 17 years or less would meet it.
+       Income (fail): Highest single income of PHP 42,000 is below PHP 50,000.
+       Tenure (fail): 2 years is below the minimum of 3.
+       Loan amount (fail): PHP 800,000 is below the minimum of PHP 1,000,000.
+  [OK] RCBC: Does not fit
+       Income (not published): No published limit found. Confirm with the bank.
+       Loan amount (fail): PHP 800,000 is below the minimum of PHP 1,000,000.
+  [OK] EastWest: Does not fit
+       Age at maturity (fail): Age 48 plus a 20-year term is 68, over the limit of 65. A term of 17 years or less would meet it.
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] BPI: Fits, with limits to confirm
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] PSBank: Fits, with limits to confirm
+       Age at maturity (not published): No published limit found. Confirm with the bank.
+       Income (not published): No published limit found. Confirm with the bank.
+       Tenure (not published): No published limit found. Confirm with the bank.
+
+C. Seafarer, 47, house
+  [OK] BDO: Fits, with limits to confirm
+       Tenure (pass): 2.5 years, but the bank says 2 to 3. Confirm with the bank.
+  [OK] Security Bank: Does not fit
+       Age at maturity (fail): Age 47 plus a 20-year term is 67, over the limit of 65. A term of 18 years or less would meet it.
+       Income (fail): Highest single income of PHP 35,000 is below PHP 50,000.
+  [OK] RCBC: Does not fit
+       Age at maturity (fail): Age 47 plus a 20-year term is 67, over the limit of 65. A term of 18 years or less would meet it. Conflicting sources: RCBC's application form says 70 for employed applicants. Confirm with the bank.
+       Income (not published): No published limit found. Confirm with the bank.
+  [OK] EastWest: Does not fit
+       Age at maturity (fail): Age 47 plus a 20-year term is 67, over the limit of 65. A term of 18 years or less would meet it.
+       Income (pass): Total income of PHP 55,000 meets PHP 40,000. This needs both incomes. Confirm that the bank counts the co-borrower.
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] BPI: Fits, with limits to confirm
+       Tenure (not published): No published limit found. Confirm with the bank.
+  [OK] PSBank: Fits, with limits to confirm
+       Age at maturity (not published): No published limit found. Confirm with the bank.
+       Income (not published): No published limit found. Confirm with the bank.
+       Tenure (not published): No published limit found. Confirm with the bank.
+
+18 of 18 results match the hand-worked answers.
