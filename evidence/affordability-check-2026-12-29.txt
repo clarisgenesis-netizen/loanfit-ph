@@ -1,0 +1,14 @@
+﻿
+1. Employee, 20-year term [OK]
+  Within limit: Estimated payment of PHP 25,093 plus debts of PHP 3,000 is 33.1% of gross income. Our assumed limit is 35%.
+  Balance after the last payment: PHP 0.00
+
+2. Same employee, 10-year term [OK]
+  Warning: Estimated payment of PHP 36,398 plus debts of PHP 3,000 is 46.4% of gross income. Our assumed limit is 35%. A loan of about PHP 2,204,775 would stay within it.
+  Balance after the last payment: PHP 0.00
+
+3. Seafarer with co-borrower [OK]
+  Within limit: Estimated payment of PHP 16,729 plus debts of PHP 0 is 30.4% of gross income. Our assumed limit is 35%.
+  Balance after the last payment: PHP 0.00
+
+3 of 3 cases are correct.
