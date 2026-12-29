@@ -1,0 +1,81 @@
+﻿Rules match the 18 criteria rows: True
+
+1. Employee without an ITR
+  [OK] BDO: 1 still needed
+       Income tax return (ITR), latest or BIR Form 2316, signed
+  [OK] Security Bank: 0 still needed
+  [OK] RCBC: 1 still needed
+       Income tax return (ITR), latest or BIR Form 2316, signed
+  [OK] EastWest: 1 still needed
+       Income tax return (ITR), latest or BIR Form 2316, signed
+  [OK] BPI: 1 still needed
+       Income tax return (ITR), latest or BIR Form 2316, signed
+  [OK] PSBank: 1 still needed
+       Any 1 of: Income tax return (ITR), latest; BIR Form 2316, signed; BIR Form 2306
+  Combined checklist for RCBC, BDO, BPI, PSBank:
+       Income tax return (ITR), latest or BIR Form 2316, signed (BDO, RCBC, BPI, PSBank)
+
+2. Commission earner with COE, payslips and ITR
+  [OK] BDO: 0 still needed
+  [OK] Security Bank: 1 still needed
+       Payslips, latest 6 months
+  [OK] RCBC: 0 still needed
+  [OK] EastWest: 2 still needed
+       Commission vouchers, latest 6 months
+       Bank statements showing commissions, latest 6 months
+  [OK] BPI: 2 still needed
+       COE stating commissions received and any receivable
+       Bank statement showing commissions (period not stated)
+  [OK] PSBank: 0 still needed
+  Combined checklist for Security Bank, EastWest, BPI:
+       Payslips, latest 6 months (Security Bank)
+       Commission vouchers, latest 6 months (EastWest)
+       Bank statements showing commissions, latest 6 months (EastWest, BPI)
+       COE stating commissions received and any receivable (BPI)
+
+3. Licensed broker with COE, payslips and ITR
+  [OK] BDO: 0 still needed
+  [OK] Security Bank: 2 still needed
+       Any 1 of: Audited financial statements, latest year; Bank statements, latest 3 months; Lease or rental contracts
+       Proof of commission income, latest 12 months
+  [OK] RCBC: 0 still needed
+  [OK] EastWest: 0 still needed
+  [OK] BPI: 0 still needed
+  [OK] PSBank: 0 still needed
+
+4. Seafarer with crew contract and payslips
+  [OK] BDO: 0 still needed
+  [OK] Security Bank: 0 still needed
+  [OK] RCBC: 0 still needed
+  [OK] EastWest: 2 still needed
+       Seaman's book
+       Bank statements, latest 6 months
+  [OK] BPI: 1 still needed
+       Proof of remittance (period not stated)
+  [OK] PSBank: 0 still needed
+
+5. Direct-hire OFW with a COE only
+  [OK] BDO: 0 still needed
+  [OK] Security Bank: 1 still needed
+       Any 1 of: Employment contract, latest; Allotment slip; Payslips, latest 3 months or Bank statements, latest 3 months
+  [OK] RCBC: 1 still needed
+       Any 1 of: Proof of remittance, latest 3 months; Payslips, latest 3 months
+  [OK] EastWest: 3 still needed
+       Any 1 of: Proof of remittance, latest 6 months; Payslips, latest 6 months; Consularized COE
+       Employment contract, latest
+       Bank statements, latest 6 months
+  [OK] BPI: 2 still needed
+       Employment contract, latest
+       Proof of remittance (period not stated)
+  [OK] PSBank: 1 still needed
+       Any 1 of: Proof of remittance, latest 3 months; Payslips, latest 3 months; Income tax return (ITR), latest
+
+6. Employee with a signed Form 2316
+  [OK] BDO: 0 still needed
+  [OK] Security Bank: 0 still needed
+  [OK] RCBC: 0 still needed
+  [OK] EastWest: 0 still needed
+  [OK] BPI: 0 still needed
+  [OK] PSBank: 0 still needed
+
+36 of 36 counts match the hand-worked answers.

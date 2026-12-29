@@ -1,0 +1,255 @@
+{
+  "documents": {
+    "coe": "Certificate of employment with compensation (COE)",
+    "consularized_coe": "Consularized COE",
+    "payslips_3m": "Payslips, latest 3 months",
+    "payslips_6m": "Payslips, latest 6 months",
+    "itr": "Income tax return (ITR), latest",
+    "itr_2y": "ITR, last 2 years",
+    "itr_3y": "ITR, last 3 years",
+    "bir_2316": "BIR Form 2316, signed",
+    "bir_2306": "BIR Form 2306",
+    "bank_statements": "Bank statement (period not stated)",
+    "bank_statements_3m": "Bank statements, latest 3 months",
+    "bank_statements_6m": "Bank statements, latest 6 months",
+    "commission_coe": "COE stating commissions received and any receivable",
+    "commission_vouchers_6m": "Commission vouchers, latest 6 months",
+    "commission_statements": "Bank statement showing commissions (period not stated)",
+    "commission_statements_6m": "Bank statements showing commissions, latest 6 months",
+    "commission_income_12m": "Proof of commission income, latest 12 months",
+    "business_registration": "Business registration (DTI, SEC or Mayor's Permit, as the bank requires)",
+    "afs_1y": "Audited financial statements, latest year",
+    "afs_2y": "Audited financial statements, last 2 years",
+    "afs_3y": "Audited financial statements, last 3 years",
+    "trade_references": "Trade references (3 suppliers and 3 clients)",
+    "lease_contracts": "Lease or rental contracts",
+    "employment_contract": "Employment contract, latest",
+    "crew_contract": "Crew contract, latest",
+    "remittance": "Proof of remittance (period not stated)",
+    "remittance_3m": "Proof of remittance, latest 3 months",
+    "remittance_6m": "Proof of remittance, latest 6 months",
+    "allotment_slip": "Allotment slip",
+    "seamans_book": "Seaman's book"
+  },
+  "covers": {
+    "consularized_coe": ["coe"],
+    "payslips_6m": ["payslips_3m"],
+    "itr_2y": ["itr"],
+    "itr_3y": ["itr", "itr_2y"],
+    "bank_statements_3m": ["bank_statements"],
+    "bank_statements_6m": ["bank_statements", "bank_statements_3m"],
+    "commission_statements_6m": ["commission_statements"],
+    "afs_2y": ["afs_1y"],
+    "afs_3y": ["afs_1y", "afs_2y"],
+    "remittance_3m": ["remittance"],
+    "remittance_6m": ["remittance", "remittance_3m"]
+  },
+  "rules": [
+    {
+      "bank": "BDO",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": 1, "of": ["remittance_3m", "payslips_3m", "coe", "crew_contract"], "when": {"ofw_type": ["Seafarer"]}},
+        {"need": 1, "of": ["remittance_3m", "payslips_3m", "coe"], "when": {"ofw_type": ["Land-based", "Direct hire"]}}
+      ],
+      "reminders": [
+        {"text": "A loan administrator is needed if the borrower is abroad at application."}
+      ]
+    },
+    {
+      "bank": "BDO",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["business_registration", "bank_statements", "afs_2y"]}
+      ],
+      "reminders": [
+        {"text": "The bank statement must be from a bank other than BDO."}
+      ]
+    },
+    {
+      "bank": "BDO",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": "all", "of": ["payslips_3m", "coe", ["itr", "bir_2316"]]}
+      ],
+      "reminders": [
+        {"text": "A signed BIR Form 2316 counts as the ITR only if the borrower qualifies for substituted filing. Confirm with the bank.", "when": {"holds": "bir_2316"}},
+        {"text": "No separate commission checklist is published. Confirm what proof is needed.", "when": {"earns_commission": true}}
+      ]
+    },
+    {
+      "bank": "Security Bank",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": 1, "of": ["coe", "crew_contract", "allotment_slip", ["payslips_3m", "bank_statements_3m"]], "when": {"ofw_type": ["Seafarer"]}},
+        {"need": 1, "of": ["coe", "employment_contract", "allotment_slip", ["payslips_3m", "bank_statements_3m"]], "when": {"ofw_type": ["Land-based"]}},
+        {"need": 2, "of": ["coe", "employment_contract", "allotment_slip", ["payslips_3m", "bank_statements_3m"]], "when": {"ofw_type": ["Direct hire"]}}
+      ],
+      "reminders": [
+        {"text": "The COE must be issued within the last 6 months."},
+        {"text": "A consularized SPA is needed if using an attorney-in-fact."}
+      ]
+    },
+    {
+      "bank": "Security Bank",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["itr"]},
+        {"need": 1, "of": ["afs_1y", "bank_statements_3m", "lease_contracts"]},
+        {"need": "all", "of": ["commission_income_12m"], "when": {"licensed_broker": true}}
+      ],
+      "reminders": []
+    },
+    {
+      "bank": "Security Bank",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": 1, "of": ["coe", ["itr", "bir_2316"], "payslips_3m", "bank_statements_3m"]},
+        {"need": "all", "of": ["payslips_6m"], "when": {"earns_commission": true}}
+      ],
+      "reminders": [
+        {"text": "A signed BIR Form 2316 counts as the ITR only if the borrower qualifies for substituted filing. Confirm with the bank.", "when": {"holds": "bir_2316"}}
+      ]
+    },
+    {
+      "bank": "RCBC",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": 1, "of": ["employment_contract", "coe"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": 1, "of": ["crew_contract", "coe"], "when": {"ofw_type": ["Seafarer"]}},
+        {"need": 1, "of": ["remittance_3m", "payslips_3m"]}
+      ],
+      "reminders": [
+        {"text": "The application form also asks for a notarized or consularized SPA."}
+      ]
+    },
+    {
+      "bank": "RCBC",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["business_registration", "afs_2y", "itr_2y", "bank_statements_6m"]}
+      ],
+      "reminders": []
+    },
+    {
+      "bank": "RCBC",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": "all", "of": ["coe", "payslips_3m", ["itr", "bir_2316"]]}
+      ],
+      "reminders": [
+        {"text": "A signed BIR Form 2316 counts as the ITR only if the borrower qualifies for substituted filing. Confirm with the bank.", "when": {"holds": "bir_2316"}},
+        {"text": "No commission rule is published. Confirm what proof is needed.", "when": {"earns_commission": true}}
+      ]
+    },
+    {
+      "bank": "EastWest",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": 1, "of": ["coe", "consularized_coe"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": 1, "of": ["remittance_6m", "payslips_6m", "consularized_coe"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": "all", "of": ["employment_contract", "bank_statements_6m"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": "all", "of": ["crew_contract", "seamans_book", "bank_statements_6m"], "when": {"ofw_type": ["Seafarer"]}},
+        {"need": 1, "of": ["payslips_3m", "allotment_slip"], "when": {"ofw_type": ["Seafarer"]}}
+      ],
+      "reminders": [
+        {"text": "An attorney-in-fact or SPA is required."},
+        {"text": "A POEA OEC is needed if applicable.", "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"text": "The crew contract must be POEA-validated.", "when": {"ofw_type": ["Seafarer"]}},
+        {"text": "EastWest publishes lists for direct hires and seafarers only. The direct-hire list is used here. Confirm with the bank.", "when": {"ofw_type": ["Land-based"]}}
+      ]
+    },
+    {
+      "bank": "EastWest",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["business_registration", "itr_3y", "afs_3y", "bank_statements_6m", "trade_references"]}
+      ],
+      "reminders": [
+        {"text": "Corporations also need articles of incorporation and by-laws."},
+        {"text": "An interim statement is needed if the latest audited statements are over 6 months old."}
+      ]
+    },
+    {
+      "bank": "EastWest",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": "all", "of": ["coe", "payslips_3m", ["itr", "bir_2316"]]},
+        {"need": "all", "of": ["commission_vouchers_6m", "commission_statements_6m"], "when": {"earns_commission": true}}
+      ],
+      "reminders": [
+        {"text": "A signed BIR Form 2316 counts as the ITR only if the borrower qualifies for substituted filing. Confirm with the bank.", "when": {"holds": "bir_2316"}},
+        {"text": "The COE must state the position and length of service."}
+      ]
+    },
+    {
+      "bank": "BPI",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": "all", "of": ["employment_contract", "remittance"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": "all", "of": ["crew_contract", "remittance"], "when": {"ofw_type": ["Seafarer"]}}
+      ],
+      "reminders": [
+        {"text": "Attorney-in-fact or loan administrator details with valid IDs are needed."},
+        {"text": "Crewing manager details are needed.", "when": {"ofw_type": ["Seafarer"]}},
+        {"text": "Authorization letters to verify are needed."}
+      ]
+    },
+    {
+      "bank": "BPI",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["business_registration", "itr", "afs_1y", "bank_statements_6m", "trade_references"]}
+      ],
+      "reminders": [
+        {"text": "Authorization letters to verify are needed."}
+      ]
+    },
+    {
+      "bank": "BPI",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": "all", "of": ["coe", "payslips_3m", ["itr", "bir_2316"]]},
+        {"need": "all", "of": ["commission_coe", "commission_statements"], "when": {"earns_commission": true}}
+      ],
+      "reminders": [
+        {"text": "A signed BIR Form 2316 counts as the ITR only if the borrower qualifies for substituted filing. Confirm with the bank.", "when": {"holds": "bir_2316"}},
+        {"text": "Authorization letters to verify are needed."}
+      ]
+    },
+    {
+      "bank": "PSBank",
+      "borrower_type": "OFW",
+      "groups": [
+        {"need": 1, "of": ["consularized_coe", "employment_contract", "coe"], "when": {"ofw_type": ["Land-based", "Direct hire"]}},
+        {"need": 1, "of": ["consularized_coe", "crew_contract", "coe"], "when": {"ofw_type": ["Seafarer"]}},
+        {"need": 1, "of": ["remittance_3m", "payslips_3m", "itr"]}
+      ],
+      "reminders": [
+        {"text": "A COE that is not consularized must come with payslips or remittance proof; an ITR alone is not enough."},
+        {"text": "Immigrants have a separate list, which this app does not cover."}
+      ]
+    },
+    {
+      "bank": "PSBank",
+      "borrower_type": "Self-employed",
+      "groups": [
+        {"need": "all", "of": ["itr", "afs_1y"]}
+      ],
+      "reminders": [
+        {"text": "Both documents need the BIR stamp. The ITR is BIR Form 1701."}
+      ]
+    },
+    {
+      "bank": "PSBank",
+      "borrower_type": "Locally-employed / Commission earner",
+      "groups": [
+        {"need": "all", "of": ["coe"]},
+        {"need": 1, "of": ["itr", "bir_2316", "bir_2306"]}
+      ],
+      "reminders": [
+        {"text": "No commission rule is published. Confirm what proof is needed.", "when": {"earns_commission": true}}
+      ]
+    }
+  ]
+}
