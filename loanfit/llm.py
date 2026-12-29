@@ -6,7 +6,7 @@ import time
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 
-from config import MODEL_NAME, REASONING_EFFORT
+from config import EMBEDDING_MODEL, MODEL_NAME, REASONING_EFFORT
 
 load_dotenv()
 
@@ -49,4 +49,27 @@ def ask(question: str) -> str:
             "latency_ms": latency_ms,
             "input_tokens": usage.input_tokens if usage else None,
             "output_tokens": usage.output_tokens if usage else None,
+        }))
+
+
+def embed(texts: list[str]) -> list[list[float]]:
+    """Turn texts into lists of numbers that represent their meaning."""
+    start = time.perf_counter()
+    status = "ok"
+    usage = None
+    try:
+        response = _get_client().embeddings.create(model=EMBEDDING_MODEL, input=texts)
+        usage = response.usage
+        return [item.embedding for item in response.data]
+    except OpenAIError:
+        status = "error"
+        raise
+    finally:
+        logger.info(json.dumps({
+            "event": "embedding_call",
+            "model": EMBEDDING_MODEL,
+            "status": status,
+            "latency_ms": round((time.perf_counter() - start) * 1000),
+            "texts": len(texts),
+            "input_tokens": usage.prompt_tokens if usage else None,
         }))

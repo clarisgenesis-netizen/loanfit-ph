@@ -1,0 +1,41 @@
+﻿Cards in the index: 54
+Current cutoff: 0.57
+
+SHOULD ANSWER
+
+  [OK] How many months of payslips does Security Bank need to credit commission income?
+    0.391  Security Bank | Locally-employed / Commission earner | documents
+    0.423  Security Bank | Locally-employed / Commission earner | notes
+    0.479  BPI | Locally-employed / Commission earner | documents
+    0.484  Security Bank | Self-employed | notes
+    Right card is number 1. Security Bank, Locally-employed / Commission earner, documents. Source date: undated. Retrieved: 2026-12-20. https://www.securitybank.com/personal/loans/home-loan-housing-mortgage/home-loan-requirements/
+
+  [OK] What is the maximum age at loan maturity for a self-employed borrower at RCBC?
+    0.219  RCBC | Self-employed | limits
+    0.262  RCBC | Locally-employed / Commission earner | limits
+    0.283  RCBC | Locally-employed / Commission earner | notes
+    0.284  RCBC | OFW | limits
+    Right card is number 1. RCBC, Self-employed, limits. Source date: Undated. Retrieved: 2026-12-27. https://www.rcbc.com/home-loan-benefits
+
+  [OK] Does BDO need a loan administrator if the OFW is abroad?
+    0.358  BDO | OFW | notes
+    0.394  BDO | OFW | documents
+    0.411  BDO | OFW | limits
+    0.419  BPI | OFW | documents
+    Right card is number 1. BDO, OFW, notes. Source date: Undated OFW PDF (file name: Aug 2026). Retrieved: 2026-12-20. https://www.bdo.com.ph/personal/loans/home-loan/application-requirements
+
+SHOULD REFUSE
+
+  [OK] What is the best pizza place in Pasig?
+    0.802  BPI | OFW | limits
+
+  [OK] How do I renew my passport?
+    0.759  PSBank | OFW | documents
+
+  [OK] What is the minimum income for a Chinabank home loan?
+    0.440  Security Bank | Locally-employed / Commission earner | limits
+    Refused by name: Chinabank is not covered.
+
+6 of 6 questions handled correctly.
+Farthest right card: 0.391
+Closest unrelated question: 0.759
