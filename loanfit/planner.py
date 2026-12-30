@@ -9,12 +9,14 @@ from openai import OpenAIError
 
 from config import DEFAULT_INTEREST_RATE
 from loanfit.affordability import AffordabilityResult, check_affordability
-from loanfit.criteria import BankCriteria
-from loanfit.documents import combined_checklist
+from loanfit.criteria import BankCriteria, find_criteria
+from loanfit.declines import Comparison, DeclineReading, advice, compare, met_published_limit, read_decline
+from loanfit.documents import check_documents, combined_checklist, describe
 from loanfit.explain import (
     CheckedExplanation, PlanExplanation, build_facts, check_sources, explain_plan, label_cards,
 )
 from loanfit.llm import ModelAnswerError
+from loanfit.memory import CaseMemory
 from loanfit.profile import BorrowerProfile
 from loanfit.rag import Passage, cards_for
 from loanfit.ranking import BankReview, Ranking, rank_banks, review_bank
@@ -81,15 +83,59 @@ def _names(reviews: tuple[BankReview, ...]) -> str:
     return ", ".join(r.bank for r in reviews) or "none"
 
 
+def _explain(
+    log: StepLog,
+    explain: Callable[[str], PlanExplanation],
+    cards: dict[str, list[Passage]],
+    make_facts: Callable[[dict[str, Passage]], str],
+) -> tuple[str | None, dict[str, CheckedExplanation]]:
+    """Get the model's explanation and verify its sources. Shared by both plans."""
+    labels = label_cards(cards)
+    try:
+        answer = log.run(
+            "Explain the banks with the model",
+            lambda: explain(make_facts(labels)),
+            lambda a: f"{len(a.banks)} explanations written.",
+        )
+    except (OpenAIError, ModelAnswerError):
+        return None, {}  # the checks are still valid, so the plan shows without explanations
+    kept = log.run(
+        "Verify the cited sources",
+        lambda: check_sources(answer, list(cards), labels),
+        lambda k: f"{len(k)} of {len(cards)} explanations have valid sources.",
+    )
+    return answer.overview, kept
+
+
+def _compare_all(
+    memory: CaseMemory, rows: list[BankCriteria], profile: BorrowerProfile
+) -> dict[str, list[Comparison]]:
+    """Compare every bank that has not declined with every decline so far."""
+    others = sorted({row.bank for row in rows} - set(memory.declined))
+    return {
+        bank: [c for d in memory.declines for c in compare(d, bank, rows, profile)]
+        for bank in others
+    }
+
+
+def same_blocker_banks(comparisons: dict[str, list[Comparison]]) -> set[str]:
+    return {bank for bank, found in comparisons.items() if any(c.same_blocker for c in found)}
+
+
 def build_plan(
     profile: BorrowerProfile,
     rows: list[BankCriteria],
     rules: dict,
     annual_rate: float = DEFAULT_INTEREST_RATE,
     explain: Callable[[str], PlanExplanation] = explain_plan,
+    memory: CaseMemory | None = None,
 ) -> EndorsementPlan:
-    """First-choice pre-check, companion banks, one checklist, then the explanation."""
+    """First-choice pre-check, companion banks, one checklist, then the explanation.
+
+    If this case already has declines, banks that declined are left out.
+    """
     log = StepLog()
+    memory = memory or CaseMemory()
     first = log.run(
         "Pre-check the client's first choice",
         lambda: review_bank(profile, profile.first_choice_bank, rows, rules),
@@ -97,7 +143,9 @@ def build_plan(
     )
     ranking = log.run(
         "Check and rank the other banks",
-        lambda: rank_banks(profile, rows, rules, exclude=(first.bank,)),
+        lambda: rank_banks(
+            profile, rows, rules, exclude={first.bank, *memory.declined},
+            same_blocker=same_blocker_banks(_compare_all(memory, rows, profile))),
         lambda r: f"Companion banks: {_names(r.picks)}. Not fitting: {_names(r.not_fitting)}.",
     )
     affordability = log.run(
@@ -117,25 +165,112 @@ def build_plan(
         lambda c: f"{sum(map(len, c.values()))} cards for {len(c)} banks.",
     )
 
-    labels = label_cards(cards)
-    overview, explanations = None, {}
-    try:
-        answer = log.run(
-            "Explain the plan with the model",
-            lambda: explain(build_facts(
-                profile, first, ranking.picks, affordability, labels, rules)),
-            lambda a: f"{len(a.banks)} explanations written.",
-        )
-    except (OpenAIError, ModelAnswerError):
-        pass  # the checks above are still valid, so the plan is shown without explanations
-    else:
-        overview = answer.overview
-        explanations = log.run(
-            "Verify the cited sources",
-            lambda: check_sources(answer, list(cards), labels),
-            lambda kept: f"{len(kept)} of {len(chosen)} explanations have valid sources.",
-        )
+    roles = [(first, "client's first choice")]
+    roles += [(r, f"companion bank, rank {n}") for n, r in enumerate(ranking.picks, start=1)]
+    overview, explanations = _explain(log, explain, cards, lambda labels: build_facts(
+        profile, roles, affordability, labels, rules))
     return EndorsementPlan(
         profile, first, ranking, affordability, checklist, cards,
         overview, explanations, tuple(log.steps),
+    )
+
+
+@dataclass(frozen=True)
+class NextBanks:
+    """The second turn: what to do after one or more declines."""
+    ranking: Ranking
+    comparisons: dict[str, list[Comparison]]
+    same_blocker: set[str]
+    at_risk: tuple[str, ...]  # still reviewing, but with the same blocker
+    advice: tuple[str, ...]
+    checklist: list[tuple[str, list[str]]]
+    cards: dict[str, list[Passage]]
+    overview: str | None
+    explanations: dict[str, CheckedExplanation]
+    steps: tuple[Step, ...]
+
+
+def _next_checklist(
+    profile: BorrowerProfile, memory: CaseMemory, ranking: Ranking,
+    rows: list[BankCriteria], rules: dict,
+) -> list[tuple[str, list[str]]]:
+    """One checklist. After a document decline, that bank's missing items come first."""
+    covered = {row.bank for row in rows}
+    urgent = {
+        describe(item, rules)
+        for d in memory.declines if "documents" in d.categories and d.bank in covered
+        for item in check_documents(profile, find_criteria(rows, d.bank, profile), rules).missing
+    }
+    items = combined_checklist([r.documents for r in ranking.picks], rules)
+    return sorted(items, key=lambda item: item[0] not in urgent)
+
+
+def interpret_reason(
+    reason: str, read: Callable[[str], DeclineReading] = read_decline
+) -> tuple[DeclineReading, StepLog]:
+    """The first step after a decline. The log is passed on, so the UI shows every step."""
+    log = StepLog()
+    reading = log.run(
+        "Interpret the decline reason with the model",
+        lambda: read(reason),
+        lambda r: "Too vague, a follow-up question is needed." if r.is_vague
+        else f"Category: {', '.join(r.categories)}.",
+    )
+    return reading, log
+
+
+def plan_next_banks(
+    profile: BorrowerProfile,
+    memory: CaseMemory,
+    rows: list[BankCriteria],
+    rules: dict,
+    annual_rate: float = DEFAULT_INTEREST_RATE,
+    explain: Callable[[str], PlanExplanation] = explain_plan,
+    log: StepLog | None = None,
+) -> NextBanks:
+    """Use the case memory to suggest banks that do not have the file yet."""
+    log = log or StepLog()
+    used = log.run(
+        "Recall this case",
+        lambda: memory.already_used,
+        lambda _: f"Declined: {', '.join(memory.declined)}. "
+                  f"Still reviewing: {', '.join(memory.still_reviewing) or 'none'}.",
+    )
+    comparisons = log.run(
+        "Compare banks on the declined points",
+        lambda: _compare_all(memory, rows, profile),
+        lambda c: f"Same blocker: {', '.join(sorted(same_blocker_banks(c))) or 'none'}.",
+    )
+    blocked = same_blocker_banks(comparisons)
+    ranking = log.run(
+        "Rank banks that do not have the file",
+        lambda: rank_banks(profile, rows, rules, exclude=used, same_blocker=blocked),
+        lambda r: f"Next banks: {_names(r.picks)}. Not fitting: {_names(r.not_fitting)}.",
+    )
+    checklist = log.run(
+        "Build the checklist for the next banks",
+        lambda: _next_checklist(profile, memory, ranking, rows, rules),
+        lambda items: f"{len(items)} items still needed.",
+    )
+    cards = log.run(
+        "Retrieve the source cards",
+        lambda: {r.bank: cards_for(rows, r.eligibility.criteria) for r in ranking.picks},
+        lambda c: f"{sum(map(len, c.values()))} cards for {len(c)} banks.",
+    )
+    overview, explanations = None, {}
+    if ranking.picks:
+        affordability = check_affordability(profile, annual_rate)
+        roles = [(r, f"next bank, rank {n}") for n, r in enumerate(ranking.picks, start=1)]
+        overview, explanations = _explain(log, explain, cards, lambda labels: build_facts(
+            profile, roles, affordability, labels, rules, tuple(memory.declines), comparisons))
+    covered = {row.bank for row in rows}
+    notes = [line for d in memory.declines for line in advice(d)]
+    notes += [line for d in memory.declines for line in met_published_limit(d, rows, profile)]
+    notes += [f"{d.bank} is outside the covered banks, so its limits cannot be compared."
+              for d in memory.declines if d.bank not in covered]
+    return NextBanks(
+        ranking, comparisons, blocked,
+        tuple(b for b in memory.still_reviewing if b in blocked),
+        tuple(dict.fromkeys(notes)),
+        checklist, cards, overview, explanations, tuple(log.steps),
     )

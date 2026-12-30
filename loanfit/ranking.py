@@ -64,10 +64,15 @@ def rank_banks(
     rows: list[BankCriteria],
     rules: dict,
     exclude: Collection[str] = (),
+    same_blocker: Collection[str] = (),
 ) -> Ranking:
-    """Rank every covered bank, except those that already have the file."""
+    """Rank every covered bank, except those that already have the file.
+
+    Banks in same_blocker go last, because another bank declined on the same limit.
+    """
     banks = sorted({row.bank for row in rows} - set(exclude))
-    reviews = sorted((review_bank(profile, b, rows, rules) for b in banks), key=_sort_key)
+    reviews = sorted((review_bank(profile, b, rows, rules) for b in banks),
+                     key=lambda r: (r.bank in same_blocker, *_sort_key(r)))
     fitting = [r for r in reviews if not r.eligibility.failed]
     return Ranking(
         picks=tuple(fitting[:MAX_PICKS]),

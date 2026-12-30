@@ -5,8 +5,10 @@ from dataclasses import dataclass
 from pydantic import BaseModel
 
 from loanfit.affordability import AffordabilityResult
+from loanfit.declines import Comparison, advice
 from loanfit.documents import describe
 from loanfit.llm import ask_structured
+from loanfit.memory import Decline
 from loanfit.profile import BorrowerProfile
 from loanfit.prompts import EXPLAIN_PLAN
 from loanfit.rag import Passage
@@ -39,15 +41,25 @@ def label_cards(cards: dict[str, list[Passage]]) -> dict[str, Passage]:
 
 def build_facts(
     profile: BorrowerProfile,
-    first_choice: BankReview,
-    companions: tuple[BankReview, ...],
+    roles: list[tuple[BankReview, str]],
     affordability: AffordabilityResult,
     labels: dict[str, Passage],
     rules: dict,
+    declines: tuple[Decline, ...] = (),
+    comparisons: dict[str, list[Comparison]] | None = None,
 ) -> str:
-    """Everything the model may use, as JSON."""
-    def facts(review: BankReview, role: str) -> dict:
-        return {
+    """Everything the model may use, as JSON. Each role says why that bank is on the list."""
+    # Without these facts the model cannot tell which source rules apply to this borrower.
+    facts = {
+        "borrower": {
+            "borrower_type": profile.borrower_type,
+            "ofw_type": profile.ofw_type or "not applicable",
+            "property_type": profile.property_type,
+            "earns_commission": profile.earns_commission,
+            "licensed_broker": profile.licensed_broker,
+        },
+        "affordability": affordability.detail,
+        "banks": [{
             "bank": review.bank,
             "role": role,
             "result": review.eligibility.status,
@@ -59,22 +71,18 @@ def build_facts(
             "documents_still_needed": [describe(m, rules) for m in review.documents.missing],
             "reminders": list(review.documents.reminders),
             "cards": {i: c.text for i, c in labels.items() if c.bank == review.bank},
-        }
-
-    banks = [facts(first_choice, "client's first choice")]
-    banks += [facts(r, f"companion bank, rank {n}") for n, r in enumerate(companions, start=1)]
-    # Without these facts the model cannot tell which source rules apply to this borrower.
-    borrower = {
-        "borrower_type": profile.borrower_type,
-        "ofw_type": profile.ofw_type or "not applicable",
-        "property_type": profile.property_type,
-        "earns_commission": profile.earns_commission,
-        "licensed_broker": profile.licensed_broker,
+        } for review, role in roles],
     }
-    return json.dumps(
-        {"borrower": borrower, "affordability": affordability.detail, "banks": banks},
-        ensure_ascii=False,
-    )
+    if declines:
+        facts["declines"] = [
+            {"bank": d.bank, "reasons": d.categories, "advice": advice(d)} for d in declines
+        ]
+        for entry in facts["banks"]:
+            entry["compared_with_decline"] = [
+                {"same_blocker": c.same_blocker, "detail": c.text}
+                for c in (comparisons or {}).get(entry["bank"], [])
+            ]
+    return json.dumps(facts, ensure_ascii=False)
 
 
 def explain_plan(facts: str) -> PlanExplanation:

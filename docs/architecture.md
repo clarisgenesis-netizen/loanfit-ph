@@ -54,20 +54,20 @@ Solid lines show the order of steps. Dotted lines show stored data being read. A
 
 ## Ranking rules
 
-1. Remove banks that already declined, and banks where a published limit rules the borrower out.
-2. Put banks with confirmed matches first.
-3. Put banks with unpublished limits lower, labelled "limit not published, confirm with the bank". This reflects missing information, not a weaker bank.
-4. Show a warning when a bank's official sources conflict.
+1. Leave out banks that already have the file or have declined, and banks where a published limit rules the borrower out.
+2. After a decline on a published limit, put banks with the same or a stricter limit last, with a label.
+3. Then sort by: fewest limits to confirm, fewest documents still needed, most years below the age limit, alphabetical.
+4. If a bank fails only because its official sources conflict, do not rank it; list it as worth asking the bank.
 
 ## Memory
 
 | Rule | Setting |
 | --- | --- |
-| Stored | Borrower profile without personal identifiers, declined banks and reasons |
+| Stored | The current form and results, the banks that have the file, and each declined bank with the category of its reason |
 | Kept for | The current browser session only |
 | Cleared by | The Reset button, or when the session ends |
-| Never stored | Names, contact details, ID numbers, account numbers |
-| Benefit | A later answer skips banks that declined, or that have the same blocker |
+| Never stored | Names, contact details, ID numbers, account numbers. The bank's words are kept only while a follow-up question is open |
+| Benefit | A later answer leaves out banks already used and ranks banks with the same blocker last |
 
 ## When something goes wrong
 

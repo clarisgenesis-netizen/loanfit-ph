@@ -3,7 +3,7 @@
 | File | What it holds |
 | --- | --- |
 | `bank_criteria.csv` | Home purchase loan criteria for 6 partner banks, one row per bank and borrower type (18 rows) |
-| `banks_not_covered.csv` | Accredited banks with no published criteria; the app labels them "not covered" and never assesses them |
+| `banks_not_covered.csv` | Partner banks outside the current scope; the app labels them "not covered" and never assesses them |
 
 **Source:** each bank's official public web pages and PDFs, listed in the `Source URL` column, with the retrieval date in `Retrieved on`. Sources for tenure in years, income basis, minimum loan and maximum term are in `Limits source and notes`.
 **Exported:** 2026-12-30, from the working criteria sheet.

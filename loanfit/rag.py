@@ -93,12 +93,16 @@ def cards_for(rows: list[BankCriteria], row: BankCriteria) -> list[Passage]:
     ]
 
 
-def find_uncovered_bank(question: str, path: Path = NOT_COVERED_FILE) -> str | None:
-    """Name the first bank in the question that we have no criteria for."""
+def uncovered_banks(path: Path = NOT_COVERED_FILE) -> list[str]:
+    """Partner banks that are outside the current scope."""
     with open(path, encoding="utf-8-sig", newline="") as file:
-        banks = [row["Bank"] for row in csv.DictReader(file)]
+        return [row["Bank"] for row in csv.DictReader(file)]
+
+
+def find_uncovered_bank(question: str) -> str | None:
+    """Name the first bank in the question that we have no criteria for."""
     asked = question.lower().replace(" ", "")
-    for bank in banks:
+    for bank in uncovered_banks():
         if bank.lower().removesuffix(" bank").replace(" ", "") in asked:
             return bank
     for lender, pattern in OTHER_LENDERS.items():
