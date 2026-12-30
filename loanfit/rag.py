@@ -85,6 +85,14 @@ def build_passages(rows: list[BankCriteria]) -> list[Passage]:
     return passages
 
 
+def cards_for(rows: list[BankCriteria], row: BankCriteria) -> list[Passage]:
+    """The three cards of one bank row. An exact lookup, so no embedding call is needed."""
+    return [
+        card for card in build_passages(rows)
+        if (card.bank, card.borrower_type) == (row.bank, row.borrower_type)
+    ]
+
+
 def find_uncovered_bank(question: str, path: Path = NOT_COVERED_FILE) -> str | None:
     """Name the first bank in the question that we have no criteria for."""
     with open(path, encoding="utf-8-sig", newline="") as file:
