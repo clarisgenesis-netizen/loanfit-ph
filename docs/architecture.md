@@ -63,7 +63,7 @@ Solid lines show the order of steps. Dotted lines show stored data being read. A
 
 | Rule | Setting |
 | --- | --- |
-| Stored | The current form and results, the banks that have the file, and each declined bank with the category of its reason |
+| Stored | The current form and results, the banks that have the file, each declined bank with the category of its reason, and the last 3 follow-up questions with their answers |
 | Kept for | The current browser session only |
 | Cleared by | The Reset button, or when the session ends |
 | Never stored | Names, contact details, ID numbers, account numbers. The bank's words are kept only while a follow-up question is open |

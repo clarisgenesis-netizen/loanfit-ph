@@ -1,6 +1,8 @@
 """What the app remembers about one client's file, for this browser session only."""
 from dataclasses import dataclass, field
 
+MAX_QUESTIONS = 3  # enough for "What about BPI?" without a long, costly history
+
 
 @dataclass(frozen=True)
 class Decline:
@@ -11,9 +13,16 @@ class Decline:
 
 @dataclass
 class CaseMemory:
-    """Stored: banks that have the file, and declines. Reset replaces it with an empty one."""
+    """Stored: banks that have the file, declines, and the last few follow-up questions.
+
+    Reset replaces it with an empty one.
+    """
     endorsed: list[str] = field(default_factory=list)
     declines: list[Decline] = field(default_factory=list)
+    questions: list[tuple[str, str]] = field(default_factory=list)  # (question, answer)
+
+    def remember_question(self, question: str, answer: str) -> None:
+        self.questions = [*self.questions, (question, answer)][-MAX_QUESTIONS:]
 
     def record(self, decline: Decline) -> None:
         """Save a decline. A new answer from the same bank replaces the old one."""

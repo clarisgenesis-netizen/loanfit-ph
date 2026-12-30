@@ -3,6 +3,7 @@ import json
 import logging
 import time
 from contextlib import contextmanager
+from dataclasses import dataclass
 
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
@@ -82,6 +83,50 @@ def ask_structured[Shape: BaseModel](instructions: str, content: str, shape: typ
         if response.output_parsed is None:  # refused, or cut off
             raise ModelAnswerError("The model returned no usable answer.")
         return response.output_parsed
+
+
+@dataclass(frozen=True)
+class ToolCall:
+    """The model's request to run one of our functions."""
+    call_id: str
+    name: str
+    arguments: str  # JSON text
+
+
+@dataclass(frozen=True)
+class ModelTurn[Shape: BaseModel]:
+    """One reply: either tool requests, or the finished form."""
+    tool_calls: list[ToolCall]
+    answer: Shape | None
+
+
+def ask_with_tools[Shape: BaseModel](
+    instructions: str, messages: list[dict], tools: list[dict], shape: type[Shape]
+) -> ModelTurn[Shape]:
+    """Let the model choose a tool, or fill in the form when it is ready to answer."""
+    with _model_call("tool_llm_call", MODEL_NAME) as (facts, current):
+        try:
+            response = _get_client().responses.parse(
+                model=MODEL_NAME,
+                reasoning={"effort": REASONING_EFFORT},
+                instructions=instructions,
+                input=messages,
+                tools=tools,
+                text_format=shape,
+                max_output_tokens=MAX_OUTPUT_TOKENS,
+            )
+        except ValidationError as error:
+            raise ModelAnswerError("The model's answer did not match the form.") from error
+        facts["input_tokens"] = response.usage.input_tokens
+        facts["output_tokens"] = response.usage.output_tokens
+        calls = [ToolCall(item.call_id, item.name, item.arguments)
+                 for item in response.output if item.type == "function_call"]
+        facts["tools"] = ", ".join(call.name for call in calls) or "none"
+        add_test_content(current, json.dumps(messages, ensure_ascii=False),
+                         response.output_text or json.dumps([c.arguments for c in calls]))
+        if not calls and response.output_parsed is None:
+            raise ModelAnswerError("The model returned no usable answer.")
+        return ModelTurn(calls, None if calls else response.output_parsed)
 
 
 def embed(texts: list[str]) -> list[list[float]]:

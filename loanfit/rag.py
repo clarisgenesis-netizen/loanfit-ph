@@ -126,29 +126,33 @@ class CriteriaIndex:
         self._collection.add(
             ids=[str(number) for number in range(len(self._passages))],
             embeddings=embed([passage.text for passage in self._passages]),
-            metadatas=[{"bank": passage.bank} for passage in self._passages],
+            metadatas=[{"bank": passage.bank, "borrower_type": passage.borrower_type} for passage in self._passages],
         )
 
     def __len__(self) -> int:
         return len(self._passages)
 
-    def nearest(self, question: str, bank: str | None = None, k: int = TOP_K) -> list[Match]:
+    def nearest(self, question: str, bank: str | None = None, k: int = TOP_K,
+                borrower_type: str | None = None) -> list[Match]:
         """The k closest cards, however far away they are."""
+        filters = [{name: value} for name, value in
+                   (("bank", bank), ("borrower_type", borrower_type)) if value]
         found = self._collection.query(
             query_embeddings=self._embed([question]),
             n_results=k,
-            where={"bank": bank} if bank else None,
+            where={"$and": filters} if len(filters) > 1 else filters[0] if filters else None,
         )
         return [
             Match(self._passages[int(card_id)], distance)
             for card_id, distance in zip(found["ids"][0], found["distances"][0])
         ]
 
-    def search(self, question: str, bank: str | None = None, k: int = TOP_K) -> list[Match]:
+    def search(self, question: str, bank: str | None = None, k: int = TOP_K,
+               borrower_type: str | None = None) -> list[Match]:
         """Only cards close enough to trust. An empty list means "I don't know"."""
         if not question.strip():
             raise ValueError("Please type a question first.")
         if find_uncovered_bank(question):
             return []
-        return [m for m in self.nearest(question, bank, k) if m.distance <= MAX_DISTANCE]
+        return [m for m in self.nearest(question, bank, k, borrower_type) if m.distance <= MAX_DISTANCE]
 

@@ -8,13 +8,14 @@ from config import DEFAULT_INTEREST_RATE
 from loanfit.criteria import load_criteria
 from loanfit.declines import NOT_GIVEN
 from loanfit.documents import load_rules
-from loanfit.llm import ModelAnswerError
+from loanfit.followup import FollowUpResult, answer_question
+from loanfit.llm import ModelAnswerError, embed
 from loanfit.memory import CaseMemory, Decline
 from loanfit.planner import (
     EndorsementPlan, NextBanks, StepError, StepLog, build_plan, interpret_reason, plan_next_banks,
 )
 from loanfit.profile import BORROWER_TYPES, OFW_TYPES, PROPERTY_TYPES, BorrowerProfile
-from loanfit.rag import uncovered_banks
+from loanfit.rag import CriteriaIndex, uncovered_banks
 from loanfit.ranking import BankReview, Ranking
 from loanfit.tracing import setup_tracing
 
@@ -35,6 +36,12 @@ def start_tracing() -> None:
 def load_data():
     """Read the data files once, not on every click."""
     return load_criteria(), load_rules()
+
+
+@st.cache_resource(show_spinner="Preparing the bank criteria...")
+def load_index() -> CriteriaIndex:
+    """Build the search index once, when the first question needs it."""
+    return CriteriaIndex(load_criteria(), embed)
 
 
 def show_form(banks: list[str], documents: dict[str, str], case: int) -> tuple[dict, float]:
@@ -156,7 +163,7 @@ def show_checklist(checklist: list[tuple[str, list[str]]]) -> None:
         st.success("The documents on hand cover the published lists for these banks.")
 
 
-def show_steps(plan: EndorsementPlan | NextBanks) -> None:
+def show_steps(plan: EndorsementPlan | NextBanks | FollowUpResult) -> None:
     with st.expander("Steps taken"):
         st.table([
             {"Step": f"{n}. {s.name}", "Result": s.result, "Status": s.status, "Time (ms)": s.latency_ms}
@@ -304,6 +311,51 @@ def show_declines(memory: CaseMemory, case: int) -> None:
         show_next(state["next"])
 
 
+def show_questions(memory: CaseMemory, case: int) -> None:
+    """The follow-up box. Bank criteria questions work even before a plan is built."""
+    state = st.session_state
+    st.header("Ask a follow-up question")
+    plan = state.get("plan")
+    st.caption("Examples: Does BDO need a loan administrator for an OFW abroad? What if the term is 15 years?"
+               + ("" if plan else " \"What if\" questions need a plan first."))
+    with st.form(f"question-{case}", clear_on_submit=True):
+        question = st.text_input("Your question", max_chars=300,
+                                 help="Do not include names or contact details.")
+        asked = st.form_submit_button("Ask")
+    if asked and not question.strip():
+        st.warning("Please type a question first.")
+    elif asked:
+        state.pop("answer", None)
+        try:
+            with st.spinner("Checking the sources..."):
+                result = answer_question(
+                    question.strip(), rows, rules, load_index, memory,
+                    plan.profile if plan else None,
+                    state["inputs"][1] if plan else DEFAULT_INTEREST_RATE)
+        except (OpenAIError, ModelAnswerError, StepError):
+            st.error("The question could not be answered right now. Nothing was guessed. Please try again.")
+        else:
+            memory.remember_question(question.strip(), result.text)
+            state["answer"] = result
+
+    if "answer" in state and memory.questions:
+        result = state["answer"]
+        st.markdown("**Question**")
+        st.text(memory.questions[-1][0])
+        show = {"answered": st.info, "refused": st.error}.get(result.kind, st.warning)
+        show(result.text)
+        if result.sources:
+            with st.expander("Sources"):
+                for card in result.sources:
+                    st.caption(card.citation)
+        show_steps(result)
+    if len(memory.questions) > 1:
+        with st.expander("Earlier questions remembered for this case"):
+            for earlier_question, earlier_answer in memory.questions[:-1]:
+                st.text(f"Question: {earlier_question}")
+                st.caption(earlier_answer)
+
+
 def reset_case() -> None:
     """Forget everything about this client and empty the form."""
     case = st.session_state.get("case", 0)
@@ -359,3 +411,6 @@ if "plan" in st.session_state:
     show_plan(st.session_state["plan"])
     st.divider()
     show_declines(memory, case)
+
+st.divider()
+show_questions(memory, case)

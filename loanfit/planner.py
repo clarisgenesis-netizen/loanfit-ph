@@ -110,7 +110,7 @@ def _explain(
     return answer.overview, kept
 
 
-def _compare_all(
+def compare_all(
     memory: CaseMemory, rows: list[BankCriteria], profile: BorrowerProfile
 ) -> dict[str, list[Comparison]]:
     """Compare every bank that has not declined with every decline so far."""
@@ -149,7 +149,7 @@ def build_plan(
         "Check and rank the other banks",
         lambda: rank_banks(
             profile, rows, rules, exclude={first.bank, *memory.declined},
-            same_blocker=same_blocker_banks(_compare_all(memory, rows, profile))),
+            same_blocker=same_blocker_banks(compare_all(memory, rows, profile))),
         lambda r: f"Companion banks: {_names(r.picks)}. Not fitting: {_names(r.not_fitting)}.",
     )
     affordability = log.run(
@@ -243,7 +243,7 @@ def plan_next_banks(
     )
     comparisons = log.run(
         "Compare banks on the declined points",
-        lambda: _compare_all(memory, rows, profile),
+        lambda: compare_all(memory, rows, profile),
         lambda c: f"Same blocker: {', '.join(sorted(same_blocker_banks(c))) or 'none'}.",
     )
     blocked = same_blocker_banks(comparisons)
