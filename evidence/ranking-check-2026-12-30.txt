@@ -1,0 +1,36 @@
+﻿
+[OK] 1. Employee without an ITR, BPI first
+    1. Security Bank: 0 to confirm, 0 documents needed, 0 years to spare
+    2. BDO: 0 to confirm, 1 documents needed, 5 years to spare
+    3. RCBC: 0 to confirm, 1 documents needed, 0 years to spare
+
+[OK] 2. Self-employed, only two banks fit
+    1. BPI: 1 to confirm, 5 documents needed, 2 years to spare
+    2. PSBank: 3 to confirm, 2 documents needed, no age limit published
+
+[OK] 3. Employee aged 48, RCBC sources conflict
+    1. BPI: 1 to confirm, 1 documents needed, 2 years to spare
+    2. PSBank: 3 to confirm, 1 documents needed, no age limit published
+    Worth asking: RCBC. Age 48 plus a 20-year term is 68, over the limit of 65. A term of 17 years or less would meet it. Conflicting sources: RCBC's application form says 70 for employed applicants. Confirm with the bank.
+
+[OK] 4. Full documents, tie broken by age then alphabet
+    1. BDO: 0 to confirm, 0 documents needed, 5 years to spare
+    2. RCBC: 0 to confirm, 0 documents needed, 0 years to spare
+    3. Security Bank: 0 to confirm, 0 documents needed, 0 years to spare
+
+[OK] 5. Four banks already have the file
+    1. EastWest: 1 to confirm, 1 documents needed, 0 years to spare
+    2. PSBank: 3 to confirm, 1 documents needed, no age limit published
+
+[OK] 6. No bank fits
+    No bank fits the published limits.
+
+Refusal by bank name
+  [OK] What is the minimum income at Metrobank? Refused for: Metrobank
+  [OK] Does Land Bank accept seafarers? Refused for: Landbank
+  [OK] Can we endorse to China Bank? Refused for: Chinabank
+  [OK] Is a Pag-IBIG loan better? Refused for: Pag-IBIG
+  [OK] How many months of bank statements does BPI need? Refused for: None
+  [OK] May bank statements replace payslips at Security Bank? Refused for: None
+
+12 of 12 results match the expected answers.

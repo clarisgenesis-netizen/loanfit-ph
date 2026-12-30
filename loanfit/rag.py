@@ -1,5 +1,6 @@
 """Searches the bank criteria by meaning and returns passages with their sources."""
 import csv
+import re
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -12,6 +13,20 @@ from config import MAX_DISTANCE, TOP_K
 from loanfit.criteria import BankCriteria
 
 NOT_COVERED_FILE = Path(__file__).parent.parent / "data" / "banks_not_covered.csv"
+
+# Other lenders an officer may ask about. Not a full list: the distance cutoff
+# and the prompt catch the rest. Each pattern is matched as a whole word.
+OTHER_LENDERS = {
+    "Metrobank": r"metro\s?bank",
+    "Landbank": r"land\s?bank",
+    "PNB": r"pnb|philippine national bank",
+    "AUB": r"aub|asia united bank",
+    "Maybank": r"maybank",
+    "Bank of Commerce": r"bank of commerce",
+    "DBP": r"dbp|development bank of the philippines",
+    "HSBC": r"hsbc",
+    "Pag-IBIG": r"pag[\s-]?ibig",
+}
 
 
 @dataclass(frozen=True)
@@ -78,6 +93,9 @@ def find_uncovered_bank(question: str, path: Path = NOT_COVERED_FILE) -> str | N
     for bank in banks:
         if bank.lower().removesuffix(" bank").replace(" ", "") in asked:
             return bank
+    for lender, pattern in OTHER_LENDERS.items():
+        if re.search(rf"\b(?:{pattern})\b", question, re.IGNORECASE):
+            return lender
     return None
 
 
