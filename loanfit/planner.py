@@ -20,6 +20,7 @@ from loanfit.memory import CaseMemory
 from loanfit.profile import BorrowerProfile
 from loanfit.rag import Passage, cards_for
 from loanfit.ranking import BankReview, Ranking, rank_banks, review_bank
+from loanfit.tracing import span, traced
 
 logger = logging.getLogger("loanfit.planner")
 
@@ -44,17 +45,19 @@ class StepLog:
     def run(self, name: str, action: Callable, summary: Callable[..., str]):
         """Do one step, time it, and record a one-line result."""
         start = time.perf_counter()
-        try:
-            output = action()
-            result = summary(output)
-        except (OpenAIError, ModelAnswerError):
-            self._add(name, "The model did not give a usable answer.", "error", start)
-            raise
-        except Exception as error:
-            self._add(name, "The step failed.", "error", start)
-            logger.exception("Step failed: %s", name)
-            raise StepError(name) from error
-        self._add(name, result, "ok", start)
+        with span(name) as current:
+            try:
+                output = action()
+                result = summary(output)
+            except (OpenAIError, ModelAnswerError):
+                self._add(name, "The model did not give a usable answer.", "error", start)
+                raise
+            except Exception as error:
+                self._add(name, "The step failed.", "error", start)
+                logger.exception("Step failed: %s", name)
+                raise StepError(name) from error
+            self._add(name, result, "ok", start)
+            current.set_attribute("result", result)
         return output
 
     def _add(self, name: str, result: str, status: str, start: float) -> None:
@@ -122,6 +125,7 @@ def same_blocker_banks(comparisons: dict[str, list[Comparison]]) -> set[str]:
     return {bank for bank, found in comparisons.items() if any(c.same_blocker for c in found)}
 
 
+@traced("Build the endorsement plan")
 def build_plan(
     profile: BorrowerProfile,
     rows: list[BankCriteria],
@@ -219,6 +223,7 @@ def interpret_reason(
     return reading, log
 
 
+@traced("Suggest the next banks")
 def plan_next_banks(
     profile: BorrowerProfile,
     memory: CaseMemory,

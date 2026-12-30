@@ -2,12 +2,14 @@
 import json
 import logging
 import time
+from contextlib import contextmanager
 
 from dotenv import load_dotenv
 from openai import OpenAI, OpenAIError
 from pydantic import BaseModel, ValidationError
 
 from config import EMBEDDING_MODEL, MAX_OUTPUT_TOKENS, MODEL_NAME, REASONING_EFFORT
+from loanfit.tracing import add_test_content, span
 
 load_dotenv()
 
@@ -28,85 +30,64 @@ def _get_client() -> OpenAI:
     return _client
 
 
+@contextmanager
+def _model_call(event: str, model: str):
+    """Time one call, then write the same facts to the log and the trace. Never the text."""
+    start = time.perf_counter()
+    facts = {"event": event, "model": model, "status": "ok"}
+    with span(event) as current:
+        try:
+            yield facts, current
+        except Exception:
+            facts["status"] = "error"
+            raise
+        finally:
+            facts["latency_ms"] = round((time.perf_counter() - start) * 1000)
+            logger.info(json.dumps(facts))
+            for name, value in facts.items():
+                current.set_attribute(name, value)
+
+
 def ask(question: str) -> str:
     """Send one question to the model and return its answer text."""
-    start = time.perf_counter()
-    status = "ok"
-    usage = None
-    try:
+    with _model_call("llm_call", MODEL_NAME) as (facts, _):
         response = _get_client().responses.create(
             model=MODEL_NAME,
             reasoning={"effort": REASONING_EFFORT},
             input=question,
             max_output_tokens=500,
         )
-        usage = response.usage
+        facts["input_tokens"] = response.usage.input_tokens
+        facts["output_tokens"] = response.usage.output_tokens
         return response.output_text
-    except OpenAIError:
-        status = "error"
-        raise
-    finally:
-        latency_ms = round((time.perf_counter() - start) * 1000)
-        logger.info(json.dumps({
-            "event": "llm_call",
-            "model": MODEL_NAME,
-            "status": status,
-            "latency_ms": latency_ms,
-            "input_tokens": usage.input_tokens if usage else None,
-            "output_tokens": usage.output_tokens if usage else None,
-        }))
 
 
 def ask_structured[Shape: BaseModel](instructions: str, content: str, shape: type[Shape]) -> Shape:
     """Ask the model to fill in a fixed form, and return the completed form."""
-    start = time.perf_counter()
-    status = "error"
-    usage = None
-    try:
-        response = _get_client().responses.parse(
-            model=MODEL_NAME,
-            reasoning={"effort": REASONING_EFFORT},
-            instructions=instructions,
-            input=content,
-            text_format=shape,
-            max_output_tokens=MAX_OUTPUT_TOKENS,
-        )
-        usage = response.usage
+    with _model_call("structured_llm_call", MODEL_NAME) as (facts, current):
+        try:
+            response = _get_client().responses.parse(
+                model=MODEL_NAME,
+                reasoning={"effort": REASONING_EFFORT},
+                instructions=instructions,
+                input=content,
+                text_format=shape,
+                max_output_tokens=MAX_OUTPUT_TOKENS,
+            )
+        except ValidationError as error:
+            raise ModelAnswerError("The model's answer did not match the form.") from error
+        facts["input_tokens"] = response.usage.input_tokens
+        facts["output_tokens"] = response.usage.output_tokens
+        add_test_content(current, content, response.output_text)
         if response.output_parsed is None:  # refused, or cut off
             raise ModelAnswerError("The model returned no usable answer.")
-        status = "ok"
         return response.output_parsed
-    except ValidationError as error:
-        raise ModelAnswerError("The model's answer did not match the form.") from error
-    finally:
-        logger.info(json.dumps({
-            "event": "structured_llm_call",
-            "model": MODEL_NAME,
-            "status": status,
-            "latency_ms": round((time.perf_counter() - start) * 1000),
-            "input_tokens": usage.input_tokens if usage else None,
-            "output_tokens": usage.output_tokens if usage else None,
-        }))
 
 
 def embed(texts: list[str]) -> list[list[float]]:
     """Turn texts into lists of numbers that represent their meaning."""
-    start = time.perf_counter()
-    status = "ok"
-    usage = None
-    try:
+    with _model_call("embedding_call", EMBEDDING_MODEL) as (facts, _):
+        facts["texts"] = len(texts)
         response = _get_client().embeddings.create(model=EMBEDDING_MODEL, input=texts)
-        usage = response.usage
+        facts["input_tokens"] = response.usage.prompt_tokens
         return [item.embedding for item in response.data]
-    except OpenAIError:
-        status = "error"
-        raise
-    finally:
-        logger.info(json.dumps({
-            "event": "embedding_call",
-            "model": EMBEDDING_MODEL,
-            "status": status,
-            "latency_ms": round((time.perf_counter() - start) * 1000),
-            "texts": len(texts),
-            "input_tokens": usage.prompt_tokens if usage else None,
-        }))

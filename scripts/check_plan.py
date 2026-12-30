@@ -13,6 +13,7 @@ from loanfit.explain import BankExplanation, PlanExplanation
 from loanfit.llm import ModelAnswerError
 from loanfit.planner import StepError, build_plan
 from loanfit.profile import BorrowerProfile
+from loanfit.tracing import setup_tracing
 
 profile = BorrowerProfile(
     "BPI", "House and lot or townhouse", 3_000_000, 20,
@@ -86,6 +87,7 @@ except StepError as step:
 print(f"\n{sum(results)} of {len(results)} plan checks passed.")
 
 if "--live" in sys.argv:
+    setup_tracing()
     logging.disable(logging.NOTSET)
     logging.basicConfig(level=logging.WARNING, format="%(name)s %(message)s")
     logging.getLogger("loanfit").setLevel(logging.INFO)

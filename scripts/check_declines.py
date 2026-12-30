@@ -15,6 +15,7 @@ from loanfit.explain import BankExplanation, PlanExplanation
 from loanfit.memory import CaseMemory, Decline
 from loanfit.planner import build_plan, plan_next_banks
 from loanfit.profile import BorrowerProfile
+from loanfit.tracing import setup_tracing
 
 employee = BorrowerProfile(
     "BDO", "House and lot or townhouse", 3_000_000, 15,
@@ -124,6 +125,7 @@ results.append(report("12. Decline not explained by the published limit", meets 
 print(f"\n{sum(results)} of {len(results)} decline checks passed.")
 
 if "--live" in sys.argv:
+    setup_tracing()
     print(f"\nLIVE RUN ({len(REASONS)} small model calls)")
     correct = 0
     for reason, expected in REASONS.items():

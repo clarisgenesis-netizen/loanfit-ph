@@ -16,12 +16,19 @@ from loanfit.planner import (
 from loanfit.profile import BORROWER_TYPES, OFW_TYPES, PROPERTY_TYPES, BorrowerProfile
 from loanfit.rag import uncovered_banks
 from loanfit.ranking import BankReview, Ranking
+from loanfit.tracing import setup_tracing
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 
 st.set_page_config(page_title="LoanFit PH", layout="wide")
+
+
+@st.cache_resource
+def start_tracing() -> None:
+    """Connect to Logfire once, not on every click."""
+    setup_tracing()
 
 
 @st.cache_data
@@ -304,6 +311,7 @@ def reset_case() -> None:
     st.session_state["case"] = case + 1
 
 
+start_tracing()
 rows, rules = load_data()
 
 st.title("LoanFit PH")
