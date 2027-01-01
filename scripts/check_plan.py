@@ -63,7 +63,7 @@ results = []
 plan = build_plan(profile, rows, rules, explain=stand_in())
 picks = [r.bank for r in plan.ranking.picks]
 results.append(report("1. Full plan", picks == ["Security Bank", "BDO", "RCBC"] and len(plan.explanations) == 4
-                      and len(plan.steps) == 7, f"{plan.first_choice.bank} first, then {', '.join(picks)}"))
+                      and len(plan.steps) == 8, f"{plan.first_choice.bank} first, then {', '.join(picks)}"))
 results.append(report("2. One checklist", plan.checklist == [
     ("Income tax return (ITR), latest or signed BIR Form 2316", ["BPI", "BDO", "RCBC"])], str(plan.checklist)))
 

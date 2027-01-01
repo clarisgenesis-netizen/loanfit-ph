@@ -15,6 +15,7 @@ from loanfit.documents import check_documents, combined_checklist, describe
 from loanfit.explain import (
     CheckedExplanation, PlanExplanation, build_facts, check_sources, explain_plan, label_cards,
 )
+from loanfit.guardrails import WITHHELD_MESSAGE, InputBlocked, check_input, check_wording
 from loanfit.llm import ModelAnswerError
 from loanfit.memory import CaseMemory
 from loanfit.profile import BorrowerProfile
@@ -41,6 +42,7 @@ class Step:
 class StepLog:
     """The list of steps shown in the UI and written to the log."""
     steps: list[Step] = field(default_factory=list)
+    masked: tuple[str, ...] = ()  # kinds of personal data hidden by the input guardrail
 
     def run(self, name: str, action: Callable, summary: Callable[..., str]):
         """Do one step, time it, and record a one-line result."""
@@ -107,7 +109,28 @@ def _explain(
         lambda: check_sources(answer, list(cards), labels),
         lambda k: f"{len(k)} of {len(cards)} explanations have valid sources.",
     )
-    return answer.overview, kept
+    return log.run(
+        "Check the wording",
+        lambda: _screen(answer.overview, kept),
+        lambda r: f"{len(kept) - len(r[1]) + (r[0] != answer.overview)} texts withheld.",
+    )
+
+
+def _screen(
+    overview: str, explanations: dict[str, CheckedExplanation]
+) -> tuple[str, dict[str, CheckedExplanation]]:
+    """Output guardrail: drop any text that promises approval or chooses for the client."""
+    safe = {bank: e for bank, e in explanations.items() if not check_wording(e.text)}
+    return (WITHHELD_MESSAGE if check_wording(overview) else overview), safe
+
+
+def guard_input(text: str, log: StepLog) -> str:
+    """Input guardrail: return the masked text, or stop before any model call."""
+    checked = log.run("Check the typed text", lambda: check_input(text), lambda c: c.summary)
+    log.masked = tuple(dict.fromkeys([*log.masked, *checked.masked]))
+    if checked.blocked:
+        raise InputBlocked
+    return checked.text
 
 
 def compare_all(
@@ -214,9 +237,10 @@ def interpret_reason(
 ) -> tuple[DeclineReading, StepLog]:
     """The first step after a decline. The log is passed on, so the UI shows every step."""
     log = StepLog()
+    safe_reason = guard_input(reason, log)
     reading = log.run(
         "Interpret the decline reason with the model",
-        lambda: read(reason),
+        lambda: read(safe_reason),
         lambda r: "Too vague, a follow-up question is needed." if r.is_vague
         else f"Category: {', '.join(r.categories)}.",
     )

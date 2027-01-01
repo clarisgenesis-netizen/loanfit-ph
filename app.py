@@ -9,6 +9,7 @@ from loanfit.criteria import load_criteria
 from loanfit.declines import NOT_GIVEN
 from loanfit.documents import load_rules
 from loanfit.followup import FollowUpResult, answer_question
+from loanfit.guardrails import BLOCKED_MESSAGE, InputBlocked, mask_personal_data
 from loanfit.llm import ModelAnswerError, embed
 from loanfit.memory import CaseMemory, Decline
 from loanfit.planner import (
@@ -114,7 +115,7 @@ def show_bank(title: str, review: BankReview, plan: EndorsementPlan | NextBanks)
         if explanation:
             st.write(explanation.text)
         elif plan.overview is not None:
-            st.caption("Explanation withheld: its sources could not be verified.")
+            st.caption("Explanation withheld: its sources or wording did not pass our checks.")
         for comparison in comparisons:
             label = "Same blocker" if comparison.same_blocker else "Compared with the decline"
             st.markdown(f"- **{label}:** {comparison.text}")
@@ -210,6 +211,12 @@ def show_next(plan: NextBanks) -> None:
     show_steps(plan)
 
 
+def show_masked(kinds: tuple[str, ...]) -> None:
+    if kinds:
+        st.warning(f"Personal data was hidden before processing: {', '.join(kinds)}. "
+                   "Please do not enter names or contact details.")
+
+
 def suggest_next(memory: CaseMemory, log: StepLog | None = None) -> None:
     """Run the second turn and keep the result for this session."""
     state = st.session_state
@@ -226,9 +233,13 @@ def suggest_next(memory: CaseMemory, log: StepLog | None = None) -> None:
 def record_decline(memory: CaseMemory, bank: str, reason: str, asked_before: bool) -> None:
     """Read the reason. If it is vague, ask one follow-up question before saving."""
     state = st.session_state
+    state.pop("masked", None)
     try:
         with st.spinner("Reading the reason..."):
             reading, log = interpret_reason(reason)
+    except InputBlocked:
+        st.error(BLOCKED_MESSAGE)
+        return
     except (OpenAIError, ModelAnswerError):
         st.error("The reason could not be read, so nothing was saved. Try again, or tick "
                  "\"Reason not given\" to continue without it.")
@@ -236,9 +247,10 @@ def record_decline(memory: CaseMemory, bank: str, reason: str, asked_before: boo
     except StepError:
         st.error("The reason could not be read, so nothing was saved. Please try again.")
         return
+    state["masked"] = log.masked
     if reading.is_vague and not asked_before:
         question = reading.follow_up_question or "Which requirement was not met?"
-        state["pending"] = {"bank": bank, "reason": reason, "question": question}
+        state["pending"] = {"bank": bank, "reason": mask_personal_data(reason)[0], "question": question}
         return
     state.pop("pending", None)  # the typed words are dropped here; only categories are kept
     categories = ("unclear",) if reading.is_vague else tuple(dict.fromkeys(reading.categories))
@@ -251,6 +263,7 @@ def show_declines(memory: CaseMemory, case: int) -> None:
     state = st.session_state
     covered = sorted({row.bank for row in rows})
     st.header("After endorsement")
+    show_masked(state.get("masked", ()))
     memory.endorsed = st.multiselect(
         "Endorsed so far", covered, key=f"endorsed-{case}",
         help="Banks that already have the file. Add or remove banks to match what you sent.")
@@ -335,14 +348,17 @@ def show_questions(memory: CaseMemory, case: int) -> None:
         except (OpenAIError, ModelAnswerError, StepError):
             st.error("The question could not be answered right now. Nothing was guessed. Please try again.")
         else:
-            memory.remember_question(question.strip(), result.text)
+            if result.kind != "blocked":  # blocked text is never kept
+                memory.remember_question(result.question, result.text)
             state["answer"] = result
 
-    if "answer" in state and memory.questions:
+    if "answer" in state:
         result = state["answer"]
-        st.markdown("**Question**")
-        st.text(memory.questions[-1][0])
-        show = {"answered": st.info, "refused": st.error}.get(result.kind, st.warning)
+        show_masked(result.masked)
+        if result.question:
+            st.markdown("**Question**")
+            st.text(result.question)
+        show = {"answered": st.info, "refused": st.error, "blocked": st.error}.get(result.kind, st.warning)
         show(result.text)
         if result.sources:
             with st.expander("Sources"):

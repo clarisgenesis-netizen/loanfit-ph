@@ -11,9 +11,10 @@ from config import DEFAULT_INTEREST_RATE
 from loanfit.affordability import check_affordability
 from loanfit.criteria import ROW_NAMES, BankCriteria
 from loanfit.documents import check_documents, describe
+from loanfit.guardrails import BLOCKED_MESSAGE, WITHHELD_MESSAGE, InputBlocked, check_wording
 from loanfit.llm import ModelAnswerError, ModelTurn, ask_with_tools
 from loanfit.memory import CaseMemory
-from loanfit.planner import Step, StepLog, compare_all, same_blocker_banks
+from loanfit.planner import Step, StepLog, compare_all, guard_input, same_blocker_banks
 from loanfit.profile import BorrowerProfile
 from loanfit.prompts import FOLLOW_UP
 from loanfit.rag import CriteriaIndex, Passage, find_uncovered_bank
@@ -34,11 +35,13 @@ class FollowUpAnswer(BaseModel):
 
 @dataclass(frozen=True)
 class FollowUpResult:
-    kind: str  # the three above, or "withheld" when the sources could not be verified
+    kind: str  # the three above, "withheld" (output guardrail) or "blocked" (input guardrail)
     text: str
     sources: tuple[Passage, ...]
     tools: tuple[str, ...]
     steps: tuple[Step, ...]
+    question: str = ""             # with personal data masked; empty when blocked
+    masked: tuple[str, ...] = ()   # kinds of personal data that were hidden
 
 
 # What a "what if" question may change, with the JSON type of each value.
@@ -175,8 +178,8 @@ def _summary(result: dict) -> str:
     return "What-if result." if result.get("is_what_if") else "Result for the saved borrower."
 
 
-def _finish(answer: FollowUpAnswer, box: Toolbox, tools: list[str], log: StepLog) -> FollowUpResult:
-    """Check the citations before the officer sees the answer."""
+def _finish(question: str, answer: FollowUpAnswer, box: Toolbox, tools: list[str], log: StepLog) -> FollowUpResult:
+    """Output guardrail: check the citations and the wording before the officer sees the answer."""
     def verify() -> tuple[str, tuple[Passage, ...]]:
         cited = [box.cards.get(card_id) for card_id in dict.fromkeys(answer.card_ids)]
         only_searched = bool(tools) and set(tools) == {"search_criteria"}
@@ -189,7 +192,12 @@ def _finish(answer: FollowUpAnswer, box: Toolbox, tools: list[str], log: StepLog
     text = answer.answer if kind != "withheld" else (
         "I could not verify the sources for this answer, so it is not shown. "
         "Please rephrase the question, or check the bank's page.")
-    return FollowUpResult(kind, text, sources, tuple(dict.fromkeys(tools)), tuple(log.steps))
+    broken_rule = log.run("Check the wording", lambda: check_wording(text),
+                          lambda rule: f"Withheld: {rule}." if rule else "No broken rule.")
+    if broken_rule:
+        kind, text, sources = "withheld", WITHHELD_MESSAGE, ()
+    return FollowUpResult(kind, text, sources, tuple(dict.fromkeys(tools)), tuple(log.steps),
+                          question, log.masked)
 
 
 @traced("Answer a follow-up question")
@@ -206,12 +214,16 @@ def answer_question(
     """Ask the model, run the tools it requests, and repeat until it answers."""
     log = StepLog()
     box = Toolbox(rows, rules, get_index, memory, profile, annual_rate)
+    try:
+        question = guard_input(question, log)
+    except InputBlocked:
+        return FollowUpResult("blocked", BLOCKED_MESSAGE, (), (), tuple(log.steps), "", log.masked)
     uncovered = find_uncovered_bank(question)
     if uncovered:
         text = (f"{uncovered} is outside the banks this app covers, so I have no source for it. "
                 f"I can answer about {', '.join(box.banks)}.")
         log.run("Check that the bank is covered", lambda: uncovered, lambda b: f"{b} is not covered.")
-        return FollowUpResult("not_in_sources", text, (), (), tuple(log.steps))
+        return FollowUpResult("not_in_sources", text, (), (), tuple(log.steps), question, log.masked)
 
     messages = []
     for earlier_question, earlier_answer in memory.questions:
@@ -229,7 +241,7 @@ def answer_question(
             else "Ready to answer.",
         )
         if not turn.tool_calls:
-            return _finish(turn.answer, box, used, log)
+            return _finish(question, turn.answer, box, used, log)
         for call in turn.tool_calls:
             result = log.run(f"Run {call.name}", lambda: box.run(call.name, call.arguments), _summary)
             used.append(call.name)
