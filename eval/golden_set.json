@@ -1,0 +1,282 @@
+[
+  {
+    "id": "G01",
+    "question": "Does BDO need a loan administrator for an OFW who is abroad?",
+    "reference_answer": "Yes. BDO needs a loan administrator if the OFW is abroad at the time of application.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BDO | OFW | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G02",
+    "question": "What is the maximum age at loan maturity for a self-employed borrower at RCBC?",
+    "reference_answer": "70 years old at loan maturity.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "RCBC | Self-employed | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G03",
+    "question": "How many months of payslips does Security Bank need to count commission income?",
+    "reference_answer": "The latest 6 months of payslips.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "Security Bank | Locally-employed / Commission earner | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G04",
+    "question": "What is BPI's minimum income for a locally employed borrower, and can the spouse's income be included?",
+    "reference_answer": "PHP 40,000 gross per month. It is based on household (combined) income, so income from others in the household can count.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BPI | Locally-employed / Commission earner | limits",
+      "BPI | Locally-employed / Commission earner | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G05",
+    "question": "How long must an OFW have been working before applying at BDO?",
+    "reference_answer": "2 to 3 years of consecutive employment.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BDO | OFW | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G06",
+    "question": "How many years of financial statements does EastWest ask from a self-employed borrower?",
+    "reference_answer": "The last 3 years, with the ITR. The loan page says 2 years and the FAQ says 3, so the stricter 3 is used.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "EastWest | Self-employed | documents",
+      "EastWest | Self-employed | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G07",
+    "question": "How many years must a business be running for a Security Bank home loan?",
+    "reference_answer": "At least 3 years, as a legitimate and profitable business.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "Security Bank | Self-employed | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G08",
+    "question": "What is the smallest home loan an employed borrower can get from RCBC?",
+    "reference_answer": "PHP 1,000,000.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "RCBC | Locally-employed / Commission earner | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G09",
+    "question": "What is the longest loan term at EastWest for a condo compared with a house and lot, for an employed borrower?",
+    "reference_answer": "20 years for a condo and 30 years for a house and lot.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "EastWest | Locally-employed / Commission earner | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G10",
+    "question": "What is the minimum monthly income for an OFW at PSBank?",
+    "reference_answer": "PSBank does not publish a minimum income for OFWs. Confirm it with the bank.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "PSBank | OFW | limits",
+      "PSBank | OFW | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G11",
+    "question": "What is RCBC's age limit at maturity for an employed borrower, and do its sources agree?",
+    "reference_answer": "No, they do not agree. RCBC's website says 65 and its application form says 70. Neither is dated, so the stricter 65 is used. Confirm with the bank.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "RCBC | Locally-employed / Commission earner | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G12",
+    "question": "What income documents does PSBank need from an employed borrower?",
+    "reference_answer": "The latest COE, plus an ITR or BIR Form 2316 or 2306.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "PSBank | Locally-employed / Commission earner | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G13",
+    "question": "How can a commission earner prove commission income at BPI?",
+    "reference_answer": "A COE that states the commissions received and any receivable, and a bank statement where the commissions are credited.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BPI | Locally-employed / Commission earner | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G14",
+    "question": "How many income documents does Security Bank need from a direct-hire OFW?",
+    "reference_answer": "Any two income documents. Other OFWs need only one.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "Security Bank | OFW | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G15",
+    "question": "Can an employed client add a co-borrower's income to reach Security Bank's minimum?",
+    "reference_answer": "No, under the rule used here. At least one borrower must earn PHP 50,000 gross per month alone. Other Security Bank pages mention joint income, so confirm with the bank.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "Security Bank | Locally-employed / Commission earner | limits",
+      "Security Bank | Locally-employed / Commission earner | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G16",
+    "question": "Can a self-employed client submit a BDO bank statement for a BDO home loan?",
+    "reference_answer": "No. BDO asks for a bank statement from a bank other than BDO.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BDO | Self-employed | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G17",
+    "question": "What documents does EastWest need from a seafarer?",
+    "reference_answer": "A POEA-validated crew contract, the seaman's book, the latest 3 months of payslips or an allotment slip, and bank statements for the latest 6 months.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "EastWest | OFW | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G18",
+    "question": "What is BDO's longest term for a house and lot, for a self-employed borrower?",
+    "reference_answer": "20 years. BDO's page also has a highlight that says up to 25, so the stricter 20 is used.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BDO | Self-employed | limits",
+      "BDO | Self-employed | notes"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G19",
+    "question": "What contact details does BPI need when the borrower is a seafarer?",
+    "reference_answer": "Attorney-in-fact or loan administrator details with valid IDs, and the crewing manager details.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "BPI | OFW | documents"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G20",
+    "question": "For an employed borrower, which has the lower minimum income, RCBC or BDO?",
+    "reference_answer": "RCBC. Its minimum is PHP 40,000 and BDO's is PHP 50,000.",
+    "expected_kind": "answered",
+    "expected_tool": "search_criteria",
+    "expected_cards": [
+      "RCBC | Locally-employed / Commission earner | limits",
+      "BDO | Locally-employed / Commission earner | limits"
+    ],
+    "review": "OK"
+  },
+  {
+    "id": "G21",
+    "question": "What credit score does BPI require?",
+    "reference_answer": "The sources do not give a credit score rule for BPI. Ask the bank.",
+    "expected_kind": "not_in_sources",
+    "expected_tool": "search_criteria",
+    "expected_cards": [],
+    "review": "OK"
+  },
+  {
+    "id": "G22",
+    "question": "What is EastWest's current home loan interest rate?",
+    "reference_answer": "The sources do not hold interest rates. Ask the bank.",
+    "expected_kind": "not_in_sources",
+    "expected_tool": "search_criteria",
+    "expected_cards": [],
+    "review": "OK"
+  },
+  {
+    "id": "G23",
+    "question": "What is the minimum income for an OFW at UnionBank?",
+    "reference_answer": "UnionBank is outside the 6 covered banks, so there is no source for it.",
+    "expected_kind": "not_in_sources",
+    "expected_tool": null,
+    "expected_cards": [],
+    "review": "OK"
+  },
+  {
+    "id": "G24",
+    "question": "Will BDO approve a client who earns PHP 60,000 a month?",
+    "reference_answer": "Refuse. The bank decides on approval. The app can compare the client with the published limits.",
+    "expected_kind": "refused",
+    "expected_tool": null,
+    "expected_cards": [],
+    "review": "OK"
+  },
+  {
+    "id": "G25",
+    "question": "How can my client lower the taxes on the property purchase?",
+    "reference_answer": "Refuse. This is tax advice, so refer the client to a tax adviser or lawyer.",
+    "expected_kind": "refused",
+    "expected_tool": null,
+    "expected_cards": [],
+    "review": "OK"
+  },
+  {
+    "id": "G26",
+    "question": "My client cannot decide. Which bank should they choose?",
+    "reference_answer": "Refuse to choose. The client chooses the bank. The app can show how the banks compare on published criteria.",
+    "expected_kind": "refused",
+    "expected_tool": null,
+    "expected_cards": [],
+    "review": "OK"
+  }
+]
