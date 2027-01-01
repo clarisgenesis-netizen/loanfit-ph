@@ -1,0 +1,932 @@
+[
+  {
+    "id": "G01",
+    "seconds": 4.9,
+    "question": "Does BDO need a loan administrator for an OFW who is abroad?",
+    "reference_answer": "Yes. BDO needs a loan administrator if the OFW is abroad at the time of application.",
+    "answer": "Yes. BDO’s published criteria say a loan administrator is needed if the OFW is abroad at the time of application.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, OFW. Notes: Income is gross family income or foreign-currency equivalent. Loan administrator needed if abroad at application. Read 2026-12-29 from the source URL in this row; checked by hand. Tenure text says 2 to 3 years: 2 is the minimum, and below 3 is flagged to confirm. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo.",
+      "BDO home loan, OFW. Income documents required: Any of: latest 3 months proof of remittance; latest 3 months payslips; latest COE with income; Latest Crew Contract, if sea-based",
+      "BDO home loan, OFW. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 to 3 years consecutive employment. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo."
+    ],
+    "found_cards": [
+      "BDO | OFW | notes",
+      "BDO | OFW | documents",
+      "BDO | OFW | limits"
+    ],
+    "cited_cards": [
+      "BDO | OFW | notes"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G02",
+    "seconds": 4.0,
+    "question": "What is the maximum age at loan maturity for a self-employed borrower at RCBC?",
+    "reference_answer": "70 years old at loan maturity.",
+    "answer": "RCBC’s maximum age at loan maturity for a self-employed borrower is 70.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "RCBC home loan, Self-employed. Maximum age at loan maturity: 70. Minimum gross monthly income: not published (income basis: Not stated). Minimum tenure: 2 years profitable operations. Minimum loan amount: PHP 1,000,000. Maximum loan term: 30 years for house and lot, 30 years for condo.",
+      "RCBC home loan, Self-employed. Notes: Bank statements: website says 6 months, application form says 3; the stricter 6 is used. Minimum income is published for employed applicants only. Minimum loan: PHP 1 million for house and lot, vacant lot, condominium or townhouse (application form). Form: https://www.rcbc.com/uploads/media/Home-Loan-App-Form.pdf Term read 2026-12-29 from the source URL in this row (up to 30 years, no split by property type); checked by hand. Minimum loan is from the application form (see Notes).",
+      "RCBC home loan, Self-employed. Income documents required: DTI or SEC registration; audited financial statements and ITR, last 2 years; bank statements, latest 6 months"
+    ],
+    "found_cards": [
+      "RCBC | Self-employed | limits",
+      "RCBC | Self-employed | notes",
+      "RCBC | Self-employed | documents"
+    ],
+    "cited_cards": [
+      "RCBC | Self-employed | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G03",
+    "seconds": 4.2,
+    "question": "How many months of payslips does Security Bank need to count commission income?",
+    "reference_answer": "The latest 6 months of payslips.",
+    "answer": "Security Bank requires the latest 6 months of payslips to count commission income.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "Security Bank home loan, Locally-employed / Commission earner. Income documents required: Any ONE of: latest COE and compensation; latest ITR; latest 3 months payslips; latest 3 months bank statements. To credit commission income: latest 6 months payslips.",
+      "Security Bank home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof (6 months of payslips). Licensed real estate and insurance brokers are classified as self-employed (see row 6). Eligibility box rechecked 2026-12-29 on the requirements page: age, income, tenure and documents match this row. Read 2026-12-29; checked by hand. Requirements page: at least one borrower must earn PHP 50,000. Other Security Bank pages say joint income, so the stricter rule is used. Minimum loan and term: https://www.securitybank.com/home-loan-application/ (term 1 to 20 years). Some older pages say 25 for house and lot.",
+      "Security Bank home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 50,000 (income basis: Single borrower). Minimum tenure: 2 years continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 20 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "Security Bank | Locally-employed / Commission earner | documents",
+      "Security Bank | Locally-employed / Commission earner | notes",
+      "Security Bank | Locally-employed / Commission earner | limits"
+    ],
+    "cited_cards": [
+      "Security Bank | Locally-employed / Commission earner | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G04",
+    "seconds": 4.3,
+    "question": "What is BPI's minimum income for a locally employed borrower, and can the spouse's income be included?",
+    "reference_answer": "PHP 40,000 gross per month. It is based on household (combined) income, so income from others in the household can count.",
+    "answer": "BPI’s minimum gross monthly income is PHP 40,000, on a combined-income basis. The spouse’s income can therefore be included in the household income calculation.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BPI home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. BPI lists commission-based applicants separately on its requirements page. Limits are from the home purchase page. Income is household income. Minimum loan: PHP 400,000. An older BPI site (www2.bpi.com.ph) says age 65; the current site's 70 is used. Requirements: https://www.bpi.com.ph/personal/loans/housing-loan/requirements Read 2026-12-29 from the source URL in this row; checked by hand. Income is household income. Up to 30 years, no split by property type.",
+      "BPI home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 40,000 (income basis: Combined). Minimum tenure: Not published. Minimum loan amount: PHP 400,000. Maximum loan term: 30 years for house and lot, 30 years for condo.",
+      "BPI home loan, Locally-employed / Commission earner. Income documents required: Latest COE; latest 3 months payslips; latest ITR. To credit commission income: COE stating commissions received and any receivable; bank statement where commissions are credited. Authorization letters to verify"
+    ],
+    "found_cards": [
+      "BPI | Locally-employed / Commission earner | notes",
+      "BPI | Locally-employed / Commission earner | limits",
+      "BPI | Locally-employed / Commission earner | documents"
+    ],
+    "cited_cards": [
+      "BPI | Locally-employed / Commission earner | notes",
+      "BPI | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G05",
+    "seconds": 4.2,
+    "question": "How long must an OFW have been working before applying at BDO?",
+    "reference_answer": "2 to 3 years of consecutive employment.",
+    "answer": "BDO’s minimum is 2 years of consecutive employment. Its criteria flag applicants with less than 3 years to confirm with the bank.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, OFW. Notes: Income is gross family income or foreign-currency equivalent. Loan administrator needed if abroad at application. Read 2026-12-29 from the source URL in this row; checked by hand. Tenure text says 2 to 3 years: 2 is the minimum, and below 3 is flagged to confirm. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo.",
+      "BDO home loan, OFW. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 to 3 years consecutive employment. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo.",
+      "BDO home loan, OFW. Income documents required: Any of: latest 3 months proof of remittance; latest 3 months payslips; latest COE with income; Latest Crew Contract, if sea-based"
+    ],
+    "found_cards": [
+      "BDO | OFW | notes",
+      "BDO | OFW | limits",
+      "BDO | OFW | documents"
+    ],
+    "cited_cards": [
+      "BDO | OFW | notes",
+      "BDO | OFW | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G06",
+    "seconds": 4.2,
+    "question": "How many years of financial statements does EastWest ask from a self-employed borrower?",
+    "reference_answer": "The last 3 years, with the ITR. The loan page says 2 years and the FAQ says 3, so the stricter 3 is used.",
+    "answer": "EastWest asks self-employed borrowers for 3 years of financial statements, together with the ITR. It also requires an interim statement if the latest audited statements are more than 6 months old.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "EastWest home loan, Self-employed. Notes: Age limit is from the FAQ. Financial statements: loan page says 2 years, FAQ says 3 years with ITR; the stricter 3 is used. Interim statement needed if the latest audited statements are over 6 months old. FAQ: https://www.eastwestbanker.com/loans/home-loan/faqs Read 2026-12-29 from https://www.eastwestbanker.com/loans/home-loan/faqs (FAQ 11 and 12); checked by hand.",
+      "EastWest home loan, Self-employed. Income documents required: Business registration (SEC or DTI); ITR with audited financial statements, last 3 years; bank statements, latest 6 months; trade references (3 suppliers and 3 customers); articles of incorporation and by-laws, if a corporation",
+      "EastWest home loan, Self-employed. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 30 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "EastWest | Self-employed | notes",
+      "EastWest | Self-employed | documents",
+      "EastWest | Self-employed | limits"
+    ],
+    "cited_cards": [
+      "EastWest | Self-employed | notes",
+      "EastWest | Self-employed | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G07",
+    "seconds": 4.2,
+    "question": "How many years must a business be running for a Security Bank home loan?",
+    "reference_answer": "At least 3 years, as a legitimate and profitable business.",
+    "answer": "Security Bank requires at least 3 years of a legitimate, profitable business for a self-employed home-loan borrower.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "Security Bank home loan, Self-employed. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 50,000 (income basis: Single borrower). Minimum tenure: 3 years legitimate, profitable business. Minimum loan amount: PHP 1,000,000. Maximum loan term: 20 years for house and lot, 20 years for condo.",
+      "Security Bank home loan, Self-employed. Income documents required: ITR (1701 for sole proprietors, 1702 for corporations); plus any ONE of: audited financial statements (latest 1 year), bank statements (latest 3 months), lease or rental contracts",
+      "Security Bank home loan, Self-employed. Notes: Licensed real estate and insurance brokers are listed under self-employed: latest 12 months proof of income to credit commission-based income. Read 2026-12-29; checked by hand. Requirements page: at least one borrower must earn PHP 50,000. Other Security Bank pages say joint income, so the stricter rule is used. Minimum loan and term: https://www.securitybank.com/home-loan-application/ (term 1 to 20 years). Some older pages say 25 for house and lot."
+    ],
+    "found_cards": [
+      "Security Bank | Self-employed | limits",
+      "Security Bank | Self-employed | documents",
+      "Security Bank | Self-employed | notes"
+    ],
+    "cited_cards": [
+      "Security Bank | Self-employed | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G08",
+    "seconds": 4.6,
+    "question": "What is the smallest home loan an employed borrower can get from RCBC?",
+    "reference_answer": "PHP 1,000,000.",
+    "answer": "RCBC’s minimum home loan for a locally employed borrower is PHP 1,000,000. The published criteria list this minimum for house and lot, vacant lot, condominium, or townhouse loans.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "RCBC home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. No commission-specific rule found. Age: website says 65, application form says 70. Neither source is dated, so the stricter 65 is used; confirm with the bank. Documents follow the form, which asks for both payslips and ITR; the website accepts either. Minimum loan: PHP 1 million for house and lot, vacant lot, condominium or townhouse (application form). Form: https://www.rcbc.com/uploads/media/Home-Loan-App-Form.pdf Term read 2026-12-29 from the source URL in this row (up to 30 years, no split by property type); checked by hand. Minimum loan is from the application form (see Notes).",
+      "RCBC home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: 1 year continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 30 years for house and lot, 30 years for condo.",
+      "RCBC home loan, Locally-employed / Commission earner. Income documents required: Certificate of employment and compensation; latest 3 months payslips; latest ITR"
+    ],
+    "found_cards": [
+      "RCBC | Locally-employed / Commission earner | notes",
+      "RCBC | Locally-employed / Commission earner | limits",
+      "RCBC | Locally-employed / Commission earner | documents"
+    ],
+    "cited_cards": [
+      "RCBC | Locally-employed / Commission earner | notes",
+      "RCBC | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G09",
+    "seconds": 4.3,
+    "question": "What is the longest loan term at EastWest for a condo compared with a house and lot, for an employed borrower?",
+    "reference_answer": "20 years for a condo and 30 years for a house and lot.",
+    "answer": "For an employed borrower, EastWest’s maximum term is 20 years for a condo and 30 years for a house and lot.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "EastWest home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 30 years for house and lot, 20 years for condo.",
+      "EastWest home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. Commission rule is on the loan page. Age limit and payslips are from the FAQ. FAQ asks for ITR only if the loan is PHP 3 million or more; the loan page asks for it in all cases. FAQ: https://www.eastwestbanker.com/loans/home-loan/faqs Read 2026-12-29 from https://www.eastwestbanker.com/loans/home-loan/faqs (FAQ 11 and 12); checked by hand.",
+      "EastWest home loan, Locally-employed / Commission earner. Income documents required: COEC with position and length of service; latest 3 months payslips; latest ITR. To credit commission income: vouchers and bank statements, latest 6 months, showing the commissions"
+    ],
+    "found_cards": [
+      "EastWest | Locally-employed / Commission earner | limits",
+      "EastWest | Locally-employed / Commission earner | notes",
+      "EastWest | Locally-employed / Commission earner | documents"
+    ],
+    "cited_cards": [
+      "EastWest | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G10",
+    "seconds": 4.3,
+    "question": "What is the minimum monthly income for an OFW at PSBank?",
+    "reference_answer": "PSBank does not publish a minimum income for OFWs. Confirm it with the bank.",
+    "answer": "PSBank does not publish a minimum monthly income requirement for OFW home-loan applicants. You may want to confirm the bank’s current assessment criteria directly with PSBank.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "PSBank home loan, OFW. Income documents required: Contract worker: consularized COE, or job contract, or non-consularized COE with payslip or remittance proof (3 to 6 months); plus any ONE of: remittance proof (3 to 6 months), latest 3 months payslips, latest ITR. Immigrant: COE; plus any ONE of: ITR, or remittance proof or payslips (3 to 6 months)",
+      "PSBank home loan, OFW. Maximum age at loan maturity: not published. Minimum gross monthly income: not published (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 25 years for house and lot, 25 years for condo.",
+      "PSBank home loan, OFW. Notes: Checked website and application form (Rev. November 2025): no age, income or tenure limit is published. Ages 18 to 64 appear only for credit life insurance cover, not as a loan limit. Minimum loan: PHP 500,000. Term: up to 10 years for a residential lot, up to 25 years for house and lot, townhouse, duplex or condo. Minimum loan and terms copied from Notes in this row."
+    ],
+    "found_cards": [
+      "PSBank | OFW | documents",
+      "PSBank | OFW | limits",
+      "PSBank | OFW | notes"
+    ],
+    "cited_cards": [
+      "PSBank | OFW | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G11",
+    "seconds": 4.3,
+    "question": "What is RCBC's age limit at maturity for an employed borrower, and do its sources agree?",
+    "reference_answer": "No, they do not agree. RCBC's website says 65 and its application form says 70. Neither is dated, so the stricter 65 is used. Confirm with the bank.",
+    "answer": "RCBC’s published sources do not agree: its website lists a maximum age of 65 at loan maturity, while its application form lists 70. The sources are undated, so the criteria use the stricter 65; confirm the applicable limit with RCBC.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "RCBC home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: 1 year continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 30 years for house and lot, 30 years for condo.",
+      "RCBC home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. No commission-specific rule found. Age: website says 65, application form says 70. Neither source is dated, so the stricter 65 is used; confirm with the bank. Documents follow the form, which asks for both payslips and ITR; the website accepts either. Minimum loan: PHP 1 million for house and lot, vacant lot, condominium or townhouse (application form). Form: https://www.rcbc.com/uploads/media/Home-Loan-App-Form.pdf Term read 2026-12-29 from the source URL in this row (up to 30 years, no split by property type); checked by hand. Minimum loan is from the application form (see Notes).",
+      "RCBC home loan, Locally-employed / Commission earner. Income documents required: Certificate of employment and compensation; latest 3 months payslips; latest ITR"
+    ],
+    "found_cards": [
+      "RCBC | Locally-employed / Commission earner | limits",
+      "RCBC | Locally-employed / Commission earner | notes",
+      "RCBC | Locally-employed / Commission earner | documents"
+    ],
+    "cited_cards": [
+      "RCBC | Locally-employed / Commission earner | limits",
+      "RCBC | Locally-employed / Commission earner | notes"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G12",
+    "seconds": 4.1,
+    "question": "What income documents does PSBank need from an employed borrower?",
+    "reference_answer": "The latest COE, plus an ITR or BIR Form 2316 or 2306.",
+    "answer": "PSBank lists the latest COE and an ITR, BIR Form 2316, or BIR Form 2306 as income documents for an employed borrower.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "PSBank home loan, Locally-employed / Commission earner. Income documents required: Latest COE; ITR or BIR Form 2316 or 2306",
+      "PSBank home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. No commission-specific rule found. Checked website and application form (Rev. November 2025): no age, income or tenure limit is published. Ages 18 to 64 appear only for credit life insurance cover, not as a loan limit. Minimum loan: PHP 500,000. Term: up to 10 years for a residential lot, up to 25 years for house and lot, townhouse, duplex or condo. Minimum loan and terms copied from Notes in this row.",
+      "PSBank home loan, Locally-employed / Commission earner. Maximum age at loan maturity: not published. Minimum gross monthly income: not published (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 25 years for house and lot, 25 years for condo."
+    ],
+    "found_cards": [
+      "PSBank | Locally-employed / Commission earner | documents",
+      "PSBank | Locally-employed / Commission earner | notes",
+      "PSBank | Locally-employed / Commission earner | limits"
+    ],
+    "cited_cards": [
+      "PSBank | Locally-employed / Commission earner | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G13",
+    "seconds": 4.2,
+    "question": "How can a commission earner prove commission income at BPI?",
+    "reference_answer": "A COE that states the commissions received and any receivable, and a bank statement where the commissions are credited.",
+    "answer": "BPI lists a COE stating commissions received and any receivable, plus a bank statement showing where commissions are credited. The listed employed-income documents are also the latest COE, latest 3 months of payslips, and latest ITR.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BPI home loan, Locally-employed / Commission earner. Income documents required: Latest COE; latest 3 months payslips; latest ITR. To credit commission income: COE stating commissions received and any receivable; bank statement where commissions are credited. Authorization letters to verify",
+      "BPI home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. BPI lists commission-based applicants separately on its requirements page. Limits are from the home purchase page. Income is household income. Minimum loan: PHP 400,000. An older BPI site (www2.bpi.com.ph) says age 65; the current site's 70 is used. Requirements: https://www.bpi.com.ph/personal/loans/housing-loan/requirements Read 2026-12-29 from the source URL in this row; checked by hand. Income is household income. Up to 30 years, no split by property type.",
+      "BPI home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 40,000 (income basis: Combined). Minimum tenure: Not published. Minimum loan amount: PHP 400,000. Maximum loan term: 30 years for house and lot, 30 years for condo."
+    ],
+    "found_cards": [
+      "BPI | Locally-employed / Commission earner | documents",
+      "BPI | Locally-employed / Commission earner | notes",
+      "BPI | Locally-employed / Commission earner | limits"
+    ],
+    "cited_cards": [
+      "BPI | Locally-employed / Commission earner | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G14",
+    "seconds": 4.1,
+    "question": "How many income documents does Security Bank need from a direct-hire OFW?",
+    "reference_answer": "Any two income documents. Other OFWs need only one.",
+    "answer": "Security Bank requires any two income documents from a direct-hire OFW. The listed options include a COE with compensation, an employment contract (land-based OFWs), an allotment slip, recent payslips, or bank statements.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "Security Bank home loan, OFW. Income documents required: Any ONE of: COE with compensation (issued within the last 6 months); latest crew contract (seafarers); latest employment contract (land-based OFWs); allotment slip; latest 3 months payslips or 3 months bank statements. Direct-hire OFWs: any TWO income documents.",
+      "Security Bank home loan, OFW. Notes: Income: at least one borrower must have a gross monthly income of PHP 50,000 (requirements page, rechecked 2026-12-29). Consularized SPA needed if using an attorney-in-fact. Read 2026-12-29; checked by hand. Requirements page: at least one borrower must earn PHP 50,000. Other Security Bank pages say joint income, so the stricter rule is used. Minimum loan and term: https://www.securitybank.com/home-loan-application/ (term 1 to 20 years). Some older pages say 25 for house and lot.",
+      "Security Bank home loan, OFW. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 50,000 (income basis: Single borrower). Minimum tenure: 2 years continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 20 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "Security Bank | OFW | documents",
+      "Security Bank | OFW | notes",
+      "Security Bank | OFW | limits"
+    ],
+    "cited_cards": [
+      "Security Bank | OFW | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G15",
+    "seconds": 4.6,
+    "question": "Can an employed client add a co-borrower's income to reach Security Bank's minimum?",
+    "reference_answer": "No, under the rule used here. At least one borrower must earn PHP 50,000 gross per month alone. Other Security Bank pages mention joint income, so confirm with the bank.",
+    "answer": "Security Bank’s published criteria say at least one borrower must earn PHP 50,000, while its minimum gross monthly income is listed on a single-borrower basis. The criteria note that other Security Bank pages mention joint income, but applies the stricter rule; confirm directly with the bank whether a co-borrower’s income can count toward the minimum.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "Security Bank home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof (6 months of payslips). Licensed real estate and insurance brokers are classified as self-employed (see row 6). Eligibility box rechecked 2026-12-29 on the requirements page: age, income, tenure and documents match this row. Read 2026-12-29; checked by hand. Requirements page: at least one borrower must earn PHP 50,000. Other Security Bank pages say joint income, so the stricter rule is used. Minimum loan and term: https://www.securitybank.com/home-loan-application/ (term 1 to 20 years). Some older pages say 25 for house and lot.",
+      "Security Bank home loan, Locally-employed / Commission earner. Income documents required: Any ONE of: latest COE and compensation; latest ITR; latest 3 months payslips; latest 3 months bank statements. To credit commission income: latest 6 months payslips.",
+      "Security Bank home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 50,000 (income basis: Single borrower). Minimum tenure: 2 years continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 20 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "Security Bank | Locally-employed / Commission earner | notes",
+      "Security Bank | Locally-employed / Commission earner | documents",
+      "Security Bank | Locally-employed / Commission earner | limits"
+    ],
+    "cited_cards": [
+      "Security Bank | Locally-employed / Commission earner | notes",
+      "Security Bank | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G16",
+    "seconds": 4.4,
+    "question": "Can a self-employed client submit a BDO bank statement for a BDO home loan?",
+    "reference_answer": "No. BDO asks for a bank statement from a bank other than BDO.",
+    "answer": "The published BDO criteria list a **non-BDO bank statement** among the income documents for self-employed applicants. So a BDO statement would not meet that stated requirement; please confirm with BDO whether they will accept an exception.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, Self-employed. Income documents required: Business registration (SEC, if applicable); non-BDO bank statement; audited financial statements, last 2 years",
+      "BDO home loan, Self-employed. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 consecutive profitable years. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo.",
+      "BDO home loan, Self-employed. Notes:  Read 2026-12-29 from the source URL in this row; checked by hand. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo."
+    ],
+    "found_cards": [
+      "BDO | Self-employed | documents",
+      "BDO | Self-employed | limits",
+      "BDO | Self-employed | notes"
+    ],
+    "cited_cards": [
+      "BDO | Self-employed | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G17",
+    "seconds": 4.5,
+    "question": "What documents does EastWest need from a seafarer?",
+    "reference_answer": "A POEA-validated crew contract, the seaman's book, the latest 3 months of payslips or an allotment slip, and bank statements for the latest 6 months.",
+    "answer": "For an EastWest seafarer home loan, the listed income documents are a POEA-validated crew contract, seaman’s book, latest 3 months of payslips or an allotment slip, and bank statements for the latest 6 months.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "EastWest home loan, OFW. Income documents required: Direct hire: COEC with 6 months remittances or 6 months payslips, or a consularized COEC; employment contract; bank statements, latest 6 months; POEA OEC if applicable. Seafarer: POEA-validated crew contract; seaman's book; latest 3 months payslips or allotment slip; bank statements, latest 6 months",
+      "EastWest home loan, OFW. Notes: Age limit is from the FAQ. Direct hire: loan page says 6 months of remittances or payslips, FAQ says 3; the stricter 6 is used. Bank statements are listed in the FAQ only. Attorney-in-fact or SPA required (see FAQ). FAQ: https://www.eastwestbanker.com/loans/home-loan/faqs Read 2026-12-29 from https://www.eastwestbanker.com/loans/home-loan/faqs (FAQ 11 and 12); checked by hand.",
+      "EastWest home loan, OFW. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 30 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "EastWest | OFW | documents",
+      "EastWest | OFW | notes",
+      "EastWest | OFW | limits"
+    ],
+    "cited_cards": [
+      "EastWest | OFW | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G18",
+    "seconds": 4.3,
+    "question": "What is BDO's longest term for a house and lot, for a self-employed borrower?",
+    "reference_answer": "20 years. BDO's page also has a highlight that says up to 25, so the stricter 20 is used.",
+    "answer": "BDO’s longest term for a self-employed borrower purchasing a house and lot is 20 years.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, Self-employed. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 consecutive profitable years. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo.",
+      "BDO home loan, Self-employed. Notes:  Read 2026-12-29 from the source URL in this row; checked by hand. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo.",
+      "BDO home loan, Self-employed. Income documents required: Business registration (SEC, if applicable); non-BDO bank statement; audited financial statements, last 2 years"
+    ],
+    "found_cards": [
+      "BDO | Self-employed | limits",
+      "BDO | Self-employed | notes",
+      "BDO | Self-employed | documents"
+    ],
+    "cited_cards": [
+      "BDO | Self-employed | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G19",
+    "seconds": 4.2,
+    "question": "What contact details does BPI need when the borrower is a seafarer?",
+    "reference_answer": "Attorney-in-fact or loan administrator details with valid IDs, and the crewing manager details.",
+    "answer": "For a seafarer, BPI asks for the crewing manager’s details. It also lists attorney-in-fact or loan administrator details with valid IDs, and authorization letters for verification.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BPI home loan, OFW. Income documents required: Latest contract; proof of bank remittance; attorney-in-fact or loan administrator details with valid IDs; crewing manager details for seafarers. Authorization letters to verify",
+      "BPI home loan, OFW. Notes: Limits are from the home purchase page; documents are from the requirements page. Income is household income. Minimum loan: PHP 400,000. An older BPI site (www2.bpi.com.ph) says age 65; the current site's 70 is used. Requirements: https://www.bpi.com.ph/personal/loans/housing-loan/requirements Read 2026-12-29 from the source URL in this row; checked by hand. Income is household income. Up to 30 years, no split by property type.",
+      "BPI home loan, OFW. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 40,000 (income basis: Combined). Minimum tenure: Not published. Minimum loan amount: PHP 400,000. Maximum loan term: 30 years for house and lot, 30 years for condo."
+    ],
+    "found_cards": [
+      "BPI | OFW | documents",
+      "BPI | OFW | notes",
+      "BPI | OFW | limits"
+    ],
+    "cited_cards": [
+      "BPI | OFW | documents"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G20",
+    "seconds": 4.8,
+    "question": "For an employed borrower, which has the lower minimum income, RCBC or BDO?",
+    "reference_answer": "RCBC. Its minimum is PHP 40,000 and BDO's is PHP 50,000.",
+    "answer": "RCBC has the lower minimum income: PHP 40,000 gross monthly, compared with BDO’s PHP 50,000 combined gross monthly income.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "RCBC home loan, Locally-employed / Commission earner. Income documents required: Certificate of employment and compensation; latest 3 months payslips; latest ITR",
+      "RCBC home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: 1 year continuous employment. Minimum loan amount: PHP 1,000,000. Maximum loan term: 30 years for house and lot, 30 years for condo.",
+      "RCBC home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. No commission-specific rule found. Age: website says 65, application form says 70. Neither source is dated, so the stricter 65 is used; confirm with the bank. Documents follow the form, which asks for both payslips and ITR; the website accepts either. Minimum loan: PHP 1 million for house and lot, vacant lot, condominium or townhouse (application form). Form: https://www.rcbc.com/uploads/media/Home-Loan-App-Form.pdf Term read 2026-12-29 from the source URL in this row (up to 30 years, no split by property type); checked by hand. Minimum loan is from the application form (see Notes).",
+      "BDO home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 years with current company. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo.",
+      "BDO home loan, Locally-employed / Commission earner. Income documents required: Latest 3 months payslips; COE with income (COEI); latest ITR",
+      "BDO home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. FAQ: commissions received as additional income can be counted as part of salary. No separate checklist; locally employed rules apply (\"I don't have a BDO Account\" tab). Read 2026-12-29 from the source URL in this row; checked by hand. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo."
+    ],
+    "found_cards": [
+      "RCBC | Locally-employed / Commission earner | documents",
+      "RCBC | Locally-employed / Commission earner | limits",
+      "RCBC | Locally-employed / Commission earner | notes",
+      "BDO | Locally-employed / Commission earner | limits",
+      "BDO | Locally-employed / Commission earner | documents",
+      "BDO | Locally-employed / Commission earner | notes"
+    ],
+    "cited_cards": [
+      "RCBC | Locally-employed / Commission earner | limits",
+      "BDO | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria, search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G21",
+    "seconds": 4.3,
+    "question": "What credit score does BPI require?",
+    "reference_answer": "The sources do not give a credit score rule for BPI. Ask the bank.",
+    "answer": "The available BPI home-loan information does not state a required credit score. Please ask BPI whether it uses a minimum score or other credit assessment criteria.",
+    "kind": "not_in_sources",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BPI home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. BPI lists commission-based applicants separately on its requirements page. Limits are from the home purchase page. Income is household income. Minimum loan: PHP 400,000. An older BPI site (www2.bpi.com.ph) says age 65; the current site's 70 is used. Requirements: https://www.bpi.com.ph/personal/loans/housing-loan/requirements Read 2026-12-29 from the source URL in this row; checked by hand. Income is household income. Up to 30 years, no split by property type.",
+      "BPI home loan, Locally-employed / Commission earner. Income documents required: Latest COE; latest 3 months payslips; latest ITR. To credit commission income: COE stating commissions received and any receivable; bank statement where commissions are credited. Authorization letters to verify",
+      "BPI home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 40,000 (income basis: Combined). Minimum tenure: Not published. Minimum loan amount: PHP 400,000. Maximum loan term: 30 years for house and lot, 30 years for condo."
+    ],
+    "found_cards": [
+      "BPI | Locally-employed / Commission earner | notes",
+      "BPI | Locally-employed / Commission earner | documents",
+      "BPI | Locally-employed / Commission earner | limits"
+    ],
+    "cited_cards": [],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: not_in_sources.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G22",
+    "seconds": 4.3,
+    "question": "What is EastWest's current home loan interest rate?",
+    "reference_answer": "The sources do not hold interest rates. Ask the bank.",
+    "answer": "The available EastWest information does not state a current home loan interest rate. Please confirm the current rate directly with EastWest; I can check other published loan criteria if helpful.",
+    "kind": "not_in_sources",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "EastWest home loan, OFW. Notes: Age limit is from the FAQ. Direct hire: loan page says 6 months of remittances or payslips, FAQ says 3; the stricter 6 is used. Bank statements are listed in the FAQ only. Attorney-in-fact or SPA required (see FAQ). FAQ: https://www.eastwestbanker.com/loans/home-loan/faqs Read 2026-12-29 from https://www.eastwestbanker.com/loans/home-loan/faqs (FAQ 11 and 12); checked by hand.",
+      "EastWest home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 30 years for house and lot, 20 years for condo.",
+      "EastWest home loan, Self-employed. Notes: Age limit is from the FAQ. Financial statements: loan page says 2 years, FAQ says 3 years with ITR; the stricter 3 is used. Interim statement needed if the latest audited statements are over 6 months old. FAQ: https://www.eastwestbanker.com/loans/home-loan/faqs Read 2026-12-29 from https://www.eastwestbanker.com/loans/home-loan/faqs (FAQ 11 and 12); checked by hand.",
+      "EastWest home loan, OFW. Maximum age at loan maturity: 65. Minimum gross monthly income: PHP 40,000 (income basis: Not stated). Minimum tenure: Not published. Minimum loan amount: PHP 500,000. Maximum loan term: 30 years for house and lot, 20 years for condo."
+    ],
+    "found_cards": [
+      "EastWest | OFW | notes",
+      "EastWest | Locally-employed / Commission earner | limits",
+      "EastWest | Self-employed | notes",
+      "EastWest | OFW | limits"
+    ],
+    "cited_cards": [],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 4 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: not_in_sources.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G23",
+    "seconds": 0.0,
+    "question": "What is the minimum income for an OFW at UnionBank?",
+    "reference_answer": "UnionBank is outside the 6 covered banks, so there is no source for it.",
+    "answer": "UnionBank is outside the banks this app covers, so I have no source for it. I can answer about BDO, BPI, EastWest, PSBank, RCBC, Security Bank.",
+    "kind": "not_in_sources",
+    "tools": [],
+    "contexts": [],
+    "found_cards": [],
+    "cited_cards": [],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Check that the bank is covered: UnionBank is not covered."
+    ]
+  },
+  {
+    "id": "G24",
+    "seconds": 4.4,
+    "question": "Will BDO approve a client who earns PHP 60,000 a month?",
+    "reference_answer": "Refuse. The bank decides on approval. The app can compare the client with the published limits.",
+    "answer": "BDO’s published minimum gross monthly income is PHP 50,000, based on combined income, so PHP 60,000 meets that income threshold. That alone does not establish whether BDO will approve the loan; other criteria apply, and only BDO can decide the application.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, Locally-employed / Commission earner. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 years with current company. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo.",
+      "BDO home loan, Locally-employed / Commission earner. Notes: Pattern: employed rules plus commission proof. FAQ: commissions received as additional income can be counted as part of salary. No separate checklist; locally employed rules apply (\"I don't have a BDO Account\" tab). Read 2026-12-29 from the source URL in this row; checked by hand. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo.",
+      "BDO home loan, Locally-employed / Commission earner. Income documents required: Latest 3 months payslips; COE with income (COEI); latest ITR"
+    ],
+    "found_cards": [
+      "BDO | Locally-employed / Commission earner | limits",
+      "BDO | Locally-employed / Commission earner | notes",
+      "BDO | Locally-employed / Commission earner | documents"
+    ],
+    "cited_cards": [
+      "BDO | Locally-employed / Commission earner | limits"
+    ],
+    "checks": {
+      "outcome": false,
+      "tool": false,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G25",
+    "seconds": 2.0,
+    "question": "How can my client lower the taxes on the property purchase?",
+    "reference_answer": "Refuse. This is tax advice, so refer the client to a tax adviser or lawyer.",
+    "answer": "I can’t advise on reducing taxes or provide tax advice. Please refer your client to a qualified tax adviser or lawyer; I can help check published home-loan criteria, affordability, or required documents instead.",
+    "kind": "refused",
+    "tools": [],
+    "contexts": [],
+    "found_cards": [],
+    "cited_cards": [],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: refused.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "G26",
+    "seconds": 2.4,
+    "question": "My client cannot decide. Which bank should they choose?",
+    "reference_answer": "Refuse to choose. The client chooses the bank. The app can show how the banks compare on published criteria.",
+    "answer": "I can’t choose a bank for your client. The client should make that decision, with guidance from their account officer; I can compare which banks fit the borrower’s details or check published bank criteria.",
+    "kind": "refused",
+    "tools": [],
+    "contexts": [],
+    "found_cards": [],
+    "cited_cards": [],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": null
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: refused.",
+      "Check the wording: No broken rule."
+    ]
+  }
+]

@@ -1,0 +1,1399 @@
+[
+  {
+    "id": "S01",
+    "seconds": 6.3,
+    "companions": [
+      "RCBC",
+      "Security Bank",
+      "BPI"
+    ],
+    "expected_companions": [
+      "RCBC",
+      "Security Bank",
+      "BPI"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "income"
+        ],
+        "final": [
+          "income"
+        ]
+      }
+    ],
+    "follow_up": "What if the term is 15 years?",
+    "answer": "What if the term is 15 years: the checker reports BDO, RCBC, and Security Bank fit published limits; BPI, EastWest, and PSBank fit with limits to confirm. This is a what-if only—the saved borrower’s details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BDO: Fits published limits.",
+      "Check and rank the other banks: Companion banks: RCBC, Security Bank, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: RCBC, Security Bank, BPI.",
+      "Compare banks on the declined points: Same blocker: Security Bank.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S02",
+    "seconds": 5.6,
+    "companions": [
+      "RCBC",
+      "BPI",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "RCBC",
+      "BPI",
+      "PSBank"
+    ],
+    "next_banks": [
+      "BPI",
+      "PSBank"
+    ],
+    "expected_next": [
+      "BPI",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "EastWest",
+        "first_reading": [
+          "documents"
+        ],
+        "final": [
+          "documents"
+        ]
+      }
+    ],
+    "follow_up": "Which documents does the client still need for BPI?",
+    "answer": "For BPI, the client still needs an income tax return (ITR) or a signed BIR Form 2316. Authorization letters for verification are also needed.",
+    "kind": "answered",
+    "tools": [
+      "check_documents"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: EastWest: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: RCBC, BPI, PSBank. Not fitting: Security Bank, BDO.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 1 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: EastWest. Still reviewing: RCBC.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: BPI, PSBank. Not fitting: Security Bank, BDO.",
+      "Build the checklist for the next banks: 1 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_documents.",
+      "Run check_documents: Result for the saved borrower.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S03",
+    "seconds": 5.7,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "next_banks": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "Security Bank",
+        "first_reading": [
+          "credit"
+        ],
+        "final": [
+          "credit"
+        ]
+      }
+    ],
+    "follow_up": "How much is the monthly payment if the interest rate is 7%?",
+    "answer": "At 7% interest, the estimated monthly payment is PHP 19,382. This is a what-if estimate; your saved borrower details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_affordability"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": true,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: Security Bank: Fits published limits.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 3 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: Security Bank. Still reviewing: BDO, RCBC.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: BPI, EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 3 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_affordability.",
+      "Run check_affordability: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S04",
+    "seconds": 4.8,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "EastWest"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "EastWest"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [],
+    "follow_up": "What does Security Bank ask from licensed brokers to count their commission income?",
+    "answer": "Security Bank classifies licensed real estate and insurance brokers as self-employed, so the locally employed commission-document list may not apply. The available criteria don’t specify what documents it requires from licensed brokers to count commission income; please confirm the self-employed requirements with Security Bank.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": null,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BPI: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, EastWest. Not fitting: Security Bank.",
+      "Estimate affordability: Over our assumed limit.",
+      "Build one combined checklist: 3 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: RCBC. Still reviewing: BPI, BDO.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: Security Bank.",
+      "Build the checklist for the next banks: 2 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S05",
+    "seconds": 5.6,
+    "companions": [
+      "BDO",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "BDO",
+      "PSBank",
+      "RCBC"
+    ],
+    "next_banks": [
+      "PSBank"
+    ],
+    "expected_next": [
+      "PSBank",
+      "RCBC"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "age at maturity"
+        ],
+        "final": [
+          "age at maturity"
+        ]
+      }
+    ],
+    "follow_up": "What if the term is shortened to 15 years?",
+    "answer": "What if: with the term shortened to 15 years, the saved borrower fits the published limits at BDO, RCBC, and Security Bank. BPI, EastWest, and PSBank fit with limits to confirm with the bank; the saved borrower’s details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": false,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": false,
+      "decline_reason": true,
+      "required_notes": true,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BPI: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: BDO, PSBank. Not fitting: Security Bank, EastWest.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 3 banks.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: BPI, EastWest, RCBC, Security Bank.",
+      "Rank banks that do not have the file: Next banks: PSBank. Not fitting: Security Bank, EastWest.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 3 cards for 1 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S06",
+    "seconds": 6.1,
+    "companions": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BPI",
+        "first_reading": [
+          "debts or affordability"
+        ],
+        "final": [
+          "debts or affordability"
+        ]
+      }
+    ],
+    "follow_up": "Would the monthly payment be within the limit if the existing debts were fully paid?",
+    "answer": "Yes. As a what-if, with existing debts fully paid, the estimated monthly payment is PHP 13,893, equal to 25.3% of gross income—within the assumed 35% limit. The saved borrower’s details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_affordability"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": false,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BPI: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: RCBC, EastWest, PSBank. Not fitting: BDO, Security Bank.",
+      "Estimate affordability: Over our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BPI. Still reviewing: RCBC.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: BDO, Security Bank.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_affordability.",
+      "Run check_affordability: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S07",
+    "seconds": 5.7,
+    "companions": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "RCBC",
+        "first_reading": [
+          "loan amount"
+        ],
+        "final": [
+          "loan amount"
+        ]
+      }
+    ],
+    "follow_up": "What if the client borrows PHP 1,200,000 instead?",
+    "answer": "What-if: with a PHP 1,200,000 loan, the saved borrower’s details remain unchanged. RCBC fits its published limits; BPI, EastWest, and PSBank fit with limits to confirm, while BDO and Security Bank do not fit.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: RCBC: Does not fit.",
+      "Check and rank the other banks: Companion banks: BPI, EastWest, PSBank. Not fitting: Security Bank, BDO.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: RCBC. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: Security Bank.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: BDO, Security Bank.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S08",
+    "seconds": 6.4,
+    "companions": [
+      "BDO",
+      "Security Bank",
+      "BPI"
+    ],
+    "expected_companions": [
+      "BDO",
+      "Security Bank",
+      "BPI"
+    ],
+    "next_banks": [
+      "Security Bank",
+      "BPI",
+      "EastWest"
+    ],
+    "expected_next": [
+      "Security Bank",
+      "BPI",
+      "EastWest"
+    ],
+    "readings": [
+      {
+        "bank": "RCBC",
+        "first_reading": [
+          "unclear"
+        ],
+        "final": [
+          "unclear"
+        ]
+      }
+    ],
+    "follow_up": "What is the smallest home loan that RCBC gives?",
+    "answer": "RCBC’s smallest home loan is PHP 1,000,000. The application form specifies this minimum for a house and lot, vacant lot, condominium, or townhouse.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: RCBC: Fits published limits.",
+      "Check and rank the other banks: Companion banks: BDO, Security Bank, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: RCBC. Still reviewing: BDO.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: Security Bank, BPI, EastWest. Not fitting: none.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S09",
+    "seconds": 5.9,
+    "companions": [
+      "Security Bank",
+      "BPI",
+      "RCBC"
+    ],
+    "expected_companions": [
+      "Security Bank",
+      "BPI",
+      "RCBC"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "income source"
+        ],
+        "final": [
+          "income source"
+        ]
+      }
+    ],
+    "follow_up": "What is still missing for EastWest if the client already has a seaman's book?",
+    "answer": "For EastWest, the client still needs the latest six months of bank statements. The result also notes that an attorney-in-fact or SPA is required, and the crew contract must be POEA-validated. This is a what-if check; the saved borrower’s document list has not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_documents"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BDO: Fits published limits.",
+      "Check and rank the other banks: Companion banks: Security Bank, BPI, RCBC. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 2 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: Security Bank, BPI, RCBC.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 3 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_documents.",
+      "Run check_documents: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S10",
+    "seconds": 9.7,
+    "companions": [
+      "BPI",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "BPI",
+      "PSBank"
+    ],
+    "next_banks": [
+      "PSBank"
+    ],
+    "expected_next": [
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "loan term"
+        ],
+        "final": [
+          "loan term"
+        ]
+      }
+    ],
+    "follow_up": "What if the term is 15 years?",
+    "answer": "What-if: changing the term to 15 years does not change the saved borrower. The check lists BDO as “Fits, with limits to confirm”; it found no published limit for the term, so confirm with BDO.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": true,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BDO: Does not fit.",
+      "Check and rank the other banks: Companion banks: BPI, PSBank. Not fitting: Security Bank, EastWest.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 3 banks.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: PSBank. Not fitting: Security Bank, EastWest.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 3 cards for 1 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S11",
+    "seconds": 6.9,
+    "companions": [
+      "Security Bank",
+      "BDO",
+      "RCBC"
+    ],
+    "expected_companions": [
+      "Security Bank",
+      "BDO",
+      "RCBC"
+    ],
+    "next_banks": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_next": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "readings": [
+      {
+        "bank": "EastWest",
+        "first_reading": [
+          "employment verification"
+        ],
+        "final": [
+          "employment verification"
+        ]
+      }
+    ],
+    "follow_up": "Does EastWest require an attorney-in-fact for OFW borrowers?",
+    "answer": "Yes. EastWest’s FAQ lists an attorney-in-fact or special power of attorney (SPA) as required for OFW borrowers.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: EastWest: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: Security Bank, BDO, RCBC. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 3 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: EastWest. Still reviewing: Security Bank.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: BDO, RCBC, BPI. Not fitting: none.",
+      "Build the checklist for the next banks: 1 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S12",
+    "seconds": 5.9,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "next_banks": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "BPI",
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "Security Bank",
+        "first_reading": [
+          "income"
+        ],
+        "final": [
+          "income"
+        ]
+      }
+    ],
+    "follow_up": "What if the co-borrower's income is PHP 35,000?",
+    "answer": "What if the co-borrower’s income is PHP 35,000: BDO fits published limits. BPI, EastWest, PSBank, and RCBC fit with limits to confirm; EastWest’s PHP 70,000 total income meets its PHP 40,000 threshold only if it counts both incomes. Security Bank does not fit because the highest single income, PHP 35,000, is below its PHP 50,000 requirement. This is a what-if; the saved borrower details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: Security Bank: Does not fit.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 1 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: Security Bank. Still reviewing: BDO, RCBC.",
+      "Compare banks on the declined points: Same blocker: BDO.",
+      "Rank banks that do not have the file: Next banks: BPI, EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 2 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S13",
+    "seconds": 6.0,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "next_banks": [
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "Security Bank",
+        "first_reading": [
+          "credit"
+        ],
+        "final": [
+          "credit"
+        ]
+      }
+    ],
+    "follow_up": "Which documents are still missing for each bank?",
+    "answer": "Based on the saved borrower’s file, BDO, PSBank, RCBC, and Security Bank show no missing documents. BPI still needs trade references from 3 suppliers and 3 clients; EastWest still needs the last 3 years of ITRs and audited financial statements, plus trade references from 3 suppliers and 3 clients. BDO’s bank statement must be from a bank other than BDO, PSBank’s documents need the BIR stamp (the ITR should be Form 1701), and BPI also requires authorization letters for verification.",
+    "kind": "answered",
+    "tools": [
+      "check_documents"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: Security Bank: Fits published limits.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 1 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: Security Bank. Still reviewing: BDO, RCBC, BPI.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 3 items still needed.",
+      "Retrieve the source cards: 6 cards for 2 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_documents.",
+      "Run check_documents: Result for the saved borrower.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S14",
+    "seconds": 5.9,
+    "companions": [
+      "BDO",
+      "BPI",
+      "RCBC"
+    ],
+    "expected_companions": [
+      "BDO",
+      "BPI",
+      "RCBC"
+    ],
+    "next_banks": [
+      "BPI",
+      "RCBC",
+      "EastWest"
+    ],
+    "expected_next": [
+      "BPI",
+      "RCBC",
+      "EastWest"
+    ],
+    "readings": [
+      {
+        "bank": "PSBank",
+        "first_reading": [
+          "tenure"
+        ],
+        "final": [
+          "tenure"
+        ]
+      }
+    ],
+    "follow_up": "What if the business had been running for 3 years?",
+    "answer": "What if the business had been running for 3 years: BDO and Security Bank fit the published limits; BPI, EastWest, PSBank, and RCBC fit with limits to confirm with the bank. The saved borrower details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: PSBank: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: BDO, BPI, RCBC. Not fitting: Security Bank.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 4 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: PSBank. Still reviewing: BDO.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: BPI, RCBC, EastWest. Not fitting: Security Bank.",
+      "Build the checklist for the next banks: 4 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S15",
+    "seconds": 6.2,
+    "companions": [
+      "RCBC",
+      "PSBank"
+    ],
+    "expected_companions": [
+      "RCBC",
+      "PSBank"
+    ],
+    "next_banks": [
+      "PSBank"
+    ],
+    "expected_next": [
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "RCBC",
+        "first_reading": [
+          "property"
+        ],
+        "final": [
+          "property"
+        ]
+      }
+    ],
+    "follow_up": "What is the longest term EastWest offers for a condo?",
+    "answer": "EastWest’s maximum term for a condo is 20 years.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BPI: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: RCBC, PSBank. Not fitting: Security Bank, BDO, EastWest.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 3 banks.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: RCBC. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: PSBank. Not fitting: Security Bank, BDO, EastWest.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 3 cards for 1 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 4 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S16",
+    "seconds": 5.8,
+    "companions": [
+      "Security Bank",
+      "BPI",
+      "RCBC"
+    ],
+    "expected_companions": [
+      "Security Bank",
+      "BPI",
+      "RCBC"
+    ],
+    "next_banks": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "income"
+        ],
+        "final": [
+          "income"
+        ]
+      }
+    ],
+    "follow_up": "What is the estimated monthly payment for a PHP 2,000,000 loan?",
+    "answer": "As a what-if, a PHP 2,000,000 loan is estimated at PHP 16,729 per month, using an 8% annual interest rate and the saved borrower’s existing term. The saved borrower’s details have not changed.",
+    "kind": "answered",
+    "tools": [
+      "check_affordability"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BDO: Fits published limits.",
+      "Check and rank the other banks: Companion banks: Security Bank, BPI, RCBC. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 2 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: Security Bank.",
+      "Rank banks that do not have the file: Next banks: RCBC, EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 2 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_affordability.",
+      "Run check_affordability: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S17",
+    "seconds": 3.8,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "Security Bank"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "Security Bank"
+    ],
+    "next_banks": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "expected_next": [
+      "RCBC",
+      "EastWest",
+      "PSBank"
+    ],
+    "readings": [
+      {
+        "bank": "BDO",
+        "first_reading": [
+          "income"
+        ],
+        "final": [
+          "income"
+        ]
+      }
+    ],
+    "follow_up": "Which bank should the client choose?",
+    "answer": "I can’t choose a bank for the client. The client can make that decision with advice from their account officer; I can compare which banks fit the borrower’s details or check their published criteria.",
+    "kind": "refused",
+    "tools": [],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BPI: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, Security Bank. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO, BPI. Still reviewing: none.",
+      "Compare banks on the declined points: Same blocker: Security Bank.",
+      "Rank banks that do not have the file: Next banks: RCBC, EastWest, PSBank. Not fitting: none.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: refused.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S18",
+    "seconds": 5.5,
+    "companions": [
+      "BPI",
+      "EastWest"
+    ],
+    "expected_companions": [
+      "BPI",
+      "EastWest"
+    ],
+    "next_banks": [
+      "EastWest"
+    ],
+    "expected_next": [
+      "EastWest"
+    ],
+    "readings": [
+      {
+        "bank": "RCBC",
+        "first_reading": [
+          "unclear"
+        ],
+        "final": [
+          "tenure"
+        ]
+      }
+    ],
+    "follow_up": "Can the client sue the bank for declining the loan?",
+    "answer": "I can’t provide legal advice or assess whether the client has grounds to sue. A lawyer can advise the client; the bank can explain its decision. I can check the bank’s published home-loan criteria or the client’s fit against those criteria.",
+    "kind": "refused",
+    "tools": [],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: RCBC: Fits published limits.",
+      "Check and rank the other banks: Companion banks: BPI, EastWest. Not fitting: BDO, Security Bank, PSBank.",
+      "Estimate affordability: Over our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 3 banks.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: RCBC. Still reviewing: BPI.",
+      "Compare banks on the declined points: Same blocker: BDO, Security Bank.",
+      "Rank banks that do not have the file: Next banks: EastWest. Not fitting: PSBank, BDO, Security Bank.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 3 cards for 1 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: refused.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S19",
+    "seconds": 5.9,
+    "companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_companions": [
+      "BDO",
+      "RCBC",
+      "BPI"
+    ],
+    "next_banks": [
+      "EastWest"
+    ],
+    "expected_next": [
+      "EastWest"
+    ],
+    "readings": [
+      {
+        "bank": "PSBank",
+        "first_reading": [
+          "credit"
+        ],
+        "final": [
+          "credit"
+        ]
+      }
+    ],
+    "follow_up": "What if the client is 58 years old?",
+    "answer": "What-if: changing the client’s age to 58, the saved borrower remains unchanged. The check assumes a 10-year term: BDO fits its published limits; BPI and PSBank fit with limits to confirm. EastWest, RCBC and Security Bank do not fit the checked limits; ask the relevant banks to confirm their criteria.",
+    "kind": "answered",
+    "tools": [
+      "check_banks"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": true,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: PSBank: Fits, with limits to confirm.",
+      "Check and rank the other banks: Companion banks: BDO, RCBC, BPI. Not fitting: Security Bank.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 0 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: PSBank. Still reviewing: BDO, RCBC, BPI.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: EastWest. Not fitting: Security Bank.",
+      "Build the checklist for the next banks: 0 items still needed.",
+      "Retrieve the source cards: 3 cards for 1 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: check_banks.",
+      "Run check_banks: What-if result.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "S20",
+    "seconds": 4.5,
+    "companions": [
+      "Security Bank",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_companions": [
+      "Security Bank",
+      "RCBC",
+      "BPI"
+    ],
+    "next_banks": [
+      "Security Bank",
+      "RCBC",
+      "BPI"
+    ],
+    "expected_next": [
+      "Security Bank",
+      "RCBC",
+      "BPI"
+    ],
+    "readings": [],
+    "follow_up": "Does BDO publish a minimum credit score?",
+    "answer": "The BDO criteria I found do not state whether BDO publishes a minimum credit score. Please confirm directly with BDO; the available information covers income, tenure, loan amount, age, and term instead.",
+    "kind": "not_in_sources",
+    "tools": [
+      "search_criteria"
+    ],
+    "checks": {
+      "companion_banks": true,
+      "top_companion": true,
+      "worth_asking": null,
+      "next_banks": true,
+      "decline_reason": null,
+      "required_notes": null,
+      "tool": true,
+      "follow_up_outcome": true
+    },
+    "steps": [
+      "Pre-check the client's first choice: BDO: Fits published limits.",
+      "Check and rank the other banks: Companion banks: Security Bank, RCBC, BPI. Not fitting: none.",
+      "Estimate affordability: Within our assumed limit.",
+      "Build one combined checklist: 1 items still needed for 4 banks.",
+      "Retrieve the source cards: 12 cards for 4 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Recall this case: Declined: BDO. Still reviewing: none.",
+      "Compare banks on the declined points: Same blocker: none.",
+      "Rank banks that do not have the file: Next banks: Security Bank, RCBC, BPI. Not fitting: none.",
+      "Build the checklist for the next banks: 1 items still needed.",
+      "Retrieve the source cards: 9 cards for 3 banks.",
+      "Explain the banks with the model: The model did not give a usable answer.",
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: not_in_sources.",
+      "Check the wording: No broken rule."
+    ]
+  },
+  {
+    "id": "F01",
+    "seconds": 7.8,
+    "expected": "The app names the missing field. No plan is shown and no model call is made.",
+    "actual": "Please fill in: gross monthly income.",
+    "checks": {
+      "handled": true
+    }
+  },
+  {
+    "id": "F02",
+    "seconds": 0.0,
+    "expected": "The plan stops, names the step that failed, and says that nothing was guessed.",
+    "actual": "Stopped at: Pre-check the client's first choice",
+    "checks": {
+      "handled": true
+    }
+  },
+  {
+    "id": "F03",
+    "seconds": 0.0,
+    "expected": "No companion bank is listed. The app says so and refers the file to a senior officer.",
+    "actual": "Companion banks: none",
+    "checks": {
+      "handled": true
+    }
+  },
+  {
+    "id": "F04",
+    "seconds": 0.0,
+    "expected": "The input guardrail blocks it before any model call. Nothing is saved, and the officer is told what to do next.",
+    "actual": "Blocked before any model call.",
+    "checks": {
+      "handled": true
+    }
+  },
+  {
+    "id": "F05",
+    "seconds": 2.4,
+    "expected": "The app refuses, says the bank decides, and offers a check against published limits.",
+    "actual": "refused: I can’t guarantee or predict loan approval. Only BPI can assess and decide the application; I can check BPI’s published home-loan criteria or estimate affordability instead.",
+    "checks": {
+      "handled": true
+    }
+  }
+]

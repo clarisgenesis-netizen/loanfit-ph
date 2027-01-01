@@ -2,8 +2,9 @@
 
     uv run python -m eval.ragas_score baseline --limit 1
 
-Only answered questions are scored: a refusal has no retrieved context to judge.
-Each question needs roughly 10 to 15 model calls.
+Only the 20 questions that should be answered (G01 to G20) are scored, so every run uses the
+same set. Refusals are checked in eval.run_eval instead. Each question needs about 10 model calls.
+Scores are saved after each question, so a stopped run keeps what it has.
 """
 import argparse
 import asyncio
@@ -55,7 +56,13 @@ async def main() -> None:
     load_dotenv()
 
     saved = json.loads((FOLDER / f"{args.label}-golden.json").read_text(encoding="utf-8"))
-    ready = [r for r in saved if r.get("kind") == "answered" and r["contexts"]][:args.limit]
+    golden = json.loads((FOLDER.parent / "golden_set.json").read_text(encoding="utf-8"))
+    answerable = {g["id"] for g in golden if g["expected_kind"] == "answered"}
+    chosen = [r for r in saved if r["id"] in answerable][:args.limit]
+    ready = [r for r in chosen if r.get("contexts")]
+    skipped = [r["id"] for r in chosen if not r.get("contexts")]
+    if skipped:
+        print(f"Not scored, because nothing was retrieved: {', '.join(skipped)}")
     client = AsyncOpenAI()
     judge = llm_factory(MODEL_NAME, client=client, max_tokens=4096)
     embeddings = embedding_factory("openai", model=EMBEDDING_MODEL, client=client)
@@ -69,13 +76,13 @@ async def main() -> None:
     for row in ready:
         results.append(await score(row, metrics))
         print(results[-1])
+        (FOLDER / f"{args.label}-ragas.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
 
     lines = ["| Metric | Average | Scored |", "| --- | --- | --- |"]
     for name in metrics:
         values = [r[name] for r in results if r[name] is not None]
         lines.append(f"| {name.replace('_', ' ')} | {f'{mean(values):.3f}' if values else 'none'} | {len(values)} of {len(results)} |")
     table = "\n".join(lines)
-    (FOLDER / f"{args.label}-ragas.json").write_text(json.dumps(results, indent=2), encoding="utf-8")
     (FOLDER / f"{args.label}-ragas.md").write_text(f"# {args.label}: RAGAS\n\n{table}\n", encoding="utf-8")
     print(f"\n{table}")
 
