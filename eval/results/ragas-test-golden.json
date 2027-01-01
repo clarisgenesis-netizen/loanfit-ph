@@ -1,0 +1,39 @@
+[
+  {
+    "id": "G01",
+    "seconds": 6.3,
+    "question": "Does BDO need a loan administrator for an OFW who is abroad?",
+    "reference_answer": "Yes. BDO needs a loan administrator if the OFW is abroad at the time of application.",
+    "answer": "Yes. BDO’s published criteria say an OFW needs a loan administrator if applying while abroad.",
+    "kind": "answered",
+    "tools": [
+      "search_criteria"
+    ],
+    "contexts": [
+      "BDO home loan, OFW. Notes: Income is gross family income or foreign-currency equivalent. Loan administrator needed if abroad at application. Read 2026-12-29 from the source URL in this row; checked by hand. Tenure text says 2 to 3 years: 2 is the minimum, and below 3 is flagged to confirm. Term table says 20 (house and lot) and 15 (condo), but a highlight says up to 25; the stricter table is used. Minimum loan is stated for house and lot or townhouse, not for condo.",
+      "BDO home loan, OFW. Income documents required: Any of: latest 3 months proof of remittance; latest 3 months payslips; latest COE with income; Latest Crew Contract, if sea-based",
+      "BDO home loan, OFW. Maximum age at loan maturity: 70. Minimum gross monthly income: PHP 50,000 (income basis: Combined). Minimum tenure: 2 to 3 years consecutive employment. Minimum loan amount: PHP 500,000. Maximum loan term: 20 years for house and lot, 15 years for condo."
+    ],
+    "found_cards": [
+      "BDO | OFW | notes",
+      "BDO | OFW | documents",
+      "BDO | OFW | limits"
+    ],
+    "cited_cards": [
+      "BDO | OFW | notes"
+    ],
+    "checks": {
+      "outcome": true,
+      "tool": true,
+      "expected_card_found": true
+    },
+    "steps": [
+      "Check the typed text: Nothing to mask or block.",
+      "Choose a tool or answer, with the model: Tools chosen: search_criteria.",
+      "Run search_criteria: 3 source cards found.",
+      "Choose a tool or answer, with the model: Ready to answer.",
+      "Verify the answer's sources: Outcome: answered.",
+      "Check the wording: No broken rule."
+    ]
+  }
+]

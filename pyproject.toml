@@ -12,3 +12,8 @@ dependencies = [
     "python-dotenv>=1.2.5",
     "streamlit>=1.69.0",
 ]
+
+[dependency-groups]
+eval = [
+    "ragas>=0.4.4",
+]

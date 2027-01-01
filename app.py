@@ -24,7 +24,25 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s
 logging.getLogger("httpx").setLevel(logging.WARNING)
 logging.getLogger("httpx2").setLevel(logging.WARNING)
 
-st.set_page_config(page_title="LoanFit PH", layout="wide")
+# The number is the width of the side panel in pixels.
+st.set_page_config(page_title="LoanFit PH", layout="wide", initial_sidebar_state=380)
+# Use more of the page: smaller margins and a smaller title.
+st.markdown("""<style>
+[data-testid="stHeader"] {background: transparent; height: 2.5rem;}
+[data-testid="stMainBlockContainer"] {padding: 1.5rem 2.5rem 1.5rem;}
+[data-testid="stMainBlockContainer"] h1 {font-size: 2rem; padding: 0;}
+[data-testid="stMainBlockContainer"] h1 span span {color: #FF8904 !important;}
+[data-testid="stMainBlockContainer"] h3 {font-size: 1.25rem; padding: 0.4rem 0;}
+[data-testid="stMainBlockContainer"] [data-testid="stVerticalBlock"] {gap: 0.7rem;}
+[data-testid="stAlertContainer"] {padding: 0.7rem 1rem;}
+[data-testid="stMainBlockContainer"] [data-testid="stExpander"] summary {padding: 0.35rem 0.75rem;}
+[data-testid="stSidebarHeader"] {height: 2.5rem; margin-bottom: 0;}
+[data-testid="stWidgetLabel"] p {color: #8EC5FF; font-weight: 600;}
+[data-testid="stCaptionContainer"], [data-testid="stCaptionContainer"] p {color: #A9B8D0 !important; opacity: 1;}
+[data-testid="stSidebar"] h3 {background: linear-gradient(90deg, #F54900, #CA3500); color: white;
+  padding: 0.6rem 1rem; border-radius: 0.6rem; font-size: 1.1rem; margin-bottom: 0.6rem;}
+button[kind="primary"], button[kind="primaryFormSubmit"] {font-weight: 700;}
+</style>""", unsafe_allow_html=True)
 
 
 @st.cache_resource
@@ -52,35 +70,32 @@ def show_form(banks: list[str], documents: dict[str, str], case: int) -> tuple[d
     draws new, empty boxes.
     """
     values = {}
+    values["first_choice_bank"] = st.selectbox(
+        "Client's first-choice bank", banks, index=None, placeholder="Choose a bank", key=f"first_choice_bank-{case}")
+    values["property_type"] = st.selectbox(
+        "Property type", PROPERTY_TYPES, index=None, placeholder="Choose a type", key=f"property_type-{case}")
+    left, right = st.columns([3, 2])
+    values["loan_amount"] = left.number_input(
+        "Loan amount (PHP)", min_value=0, value=None, step=100_000, key=f"loan_amount-{case}")
+    values["term_years"] = right.number_input(
+        "Term (years)", min_value=1, max_value=30, value=None, key=f"term_years-{case}")
+    values["borrower_type"] = st.selectbox(
+        "Borrower type", BORROWER_TYPES, index=None, placeholder="Choose a type", key=f"borrower_type-{case}")
+    # These appear only when they matter for the borrower type.
+    if values["borrower_type"] == "OFW":
+        values["ofw_type"] = st.selectbox(
+            "OFW type", OFW_TYPES, index=None, placeholder="Choose a type", key=f"ofw_type-{case}")
+    if values["borrower_type"] == "Locally employed":
+        values["earns_commission"] = st.checkbox("Earns commission", key=f"earns_commission-{case}")
+    if values["borrower_type"] in ("Locally employed", "Self-employed"):
+        values["licensed_broker"] = st.checkbox("Licensed real estate or insurance broker", key=f"licensed_broker-{case}")
+    values["monthly_income"] = st.number_input(
+        "Gross monthly income (PHP)", min_value=0, value=None, step=5_000, key=f"monthly_income-{case}")
     left, right = st.columns(2)
-    with left:
-        st.subheader("Loan")
-        values["first_choice_bank"] = st.selectbox(
-            "Client's first-choice bank", banks, index=None, placeholder="Choose a bank", key=f"first_choice_bank-{case}")
-        values["property_type"] = st.selectbox(
-            "Property type", PROPERTY_TYPES, index=None, placeholder="Choose a type", key=f"property_type-{case}")
-        values["loan_amount"] = st.number_input(
-            "Loan amount (PHP)", min_value=0, value=None, step=100_000, key=f"loan_amount-{case}")
-        values["term_years"] = st.number_input(
-            "Loan term (years)", min_value=1, max_value=30, value=None, key=f"term_years-{case}")
-    with right:
-        st.subheader("Borrower")
-        values["borrower_type"] = st.selectbox(
-            "Borrower type", BORROWER_TYPES, index=None, placeholder="Choose a type", key=f"borrower_type-{case}")
-        values["age"] = st.number_input("Age (whole years)", min_value=18, max_value=100, value=None, key=f"age-{case}")
-        values["tenure_years"] = st.number_input(
-            "Years of work or business", min_value=0.0, value=None, step=0.5, format="%.1f",
-            help="With the present employer, in the business, or working abroad.", key=f"tenure_years-{case}")
-        values["monthly_income"] = st.number_input(
-            "Gross monthly income (PHP)", min_value=0, value=None, step=5_000, key=f"monthly_income-{case}")
-        # These appear only when they matter for the borrower type.
-        if values["borrower_type"] == "OFW":
-            values["ofw_type"] = st.selectbox(
-                "OFW type", OFW_TYPES, index=None, placeholder="Choose a type", key=f"ofw_type-{case}")
-        if values["borrower_type"] == "Locally employed":
-            values["earns_commission"] = st.checkbox("Earns commission", key=f"earns_commission-{case}")
-        if values["borrower_type"] in ("Locally employed", "Self-employed"):
-            values["licensed_broker"] = st.checkbox("Licensed real estate or insurance broker", key=f"licensed_broker-{case}")
+    values["age"] = left.number_input("Age", min_value=18, max_value=100, value=None, key=f"age-{case}")
+    values["tenure_years"] = right.number_input(
+        "Years of work", min_value=0.0, value=None, step=0.5, format="%.1f",
+        help="With the present employer, in the business, or working abroad.", key=f"tenure_years-{case}")
 
     with st.expander("Optional details"):
         values["co_borrower_income"] = st.number_input(
@@ -107,24 +122,22 @@ def show_bank(title: str, review: BankReview, plan: EndorsementPlan | NextBanks)
     """One bank: result, explanation, points to act on, and sources."""
     comparisons = plan.comparisons.get(review.bank, []) if isinstance(plan, NextBanks) else []
     with st.container(border=True):
-        st.markdown(f"**{title}: {review.bank}**")
-        show_status = st.error if review.eligibility.failed else (
-            st.warning if review.eligibility.to_confirm else st.success)
-        show_status(review.eligibility.status)
+        color = "red" if review.eligibility.failed else "yellow" if review.eligibility.to_confirm else "green"
+        count = review.documents.missing_count
+        needed = "No documents needed" if not count else f"{count} document{'s' if count > 1 else ''} needed"
+        st.markdown(f"**{title}: {review.bank}** &nbsp; :{color}-badge[{review.eligibility.status}] :blue-badge[{needed}]")
         explanation = plan.explanations.get(review.bank)
         if explanation:
             st.write(explanation.text)
         elif plan.overview is not None:
             st.caption("Explanation withheld: its sources or wording did not pass our checks.")
-        for comparison in comparisons:
-            label = "Same blocker" if comparison.same_blocker else "Compared with the decline"
-            st.markdown(f"- **{label}:** {comparison.text}")
-        for check in review.eligibility.checks:
-            if check.result == "fail" or check.confirm:
-                st.markdown(f"- **{check.name}:** {check.detail}")
-        for reminder in review.documents.reminders:
-            st.markdown(f"- **Reminder:** {reminder}")
-        st.caption(f"Documents still needed: {review.documents.missing_count}")
+        points = [f"**{'Same blocker' if c.same_blocker else 'Compared with the decline'}:** {c.text}"
+                  for c in comparisons]
+        points += [f"**{c.name}:** {c.detail}" for c in review.eligibility.checks
+                   if c.result == "fail" or c.confirm]
+        points += [f"**Reminder:** {reminder}" for reminder in review.documents.reminders]
+        if points:
+            st.markdown("\n".join(f"- {point}" for point in points))
         with st.expander("Sources"):
             for card in explanation.sources if explanation else plan.cards[review.bank]:
                 st.caption(card.citation)
@@ -138,13 +151,16 @@ def show_overview(overview: str | None) -> None:
         st.info(overview)
 
 
-def show_ranking(ranking: Ranking, plan: EndorsementPlan | NextBanks) -> None:
-    """Up to 3 banks side by side, then the banks we do not recommend and why."""
-    if ranking.picks:
-        for place, (column, review) in enumerate(
-                zip(st.columns(len(ranking.picks)), ranking.picks), start=1):
+def show_cards(cards: list[tuple[str, BankReview]], plan: EndorsementPlan | NextBanks, across: int) -> None:
+    """Bank cards side by side, in rows, so they fill the width of the page."""
+    for start in range(0, len(cards), across):
+        for column, (title, review) in zip(st.columns(across), cards[start:start + across]):
             with column:
-                show_bank(f"{place}", review, plan)
+                show_bank(title, review, plan)
+
+
+def show_other_banks(ranking: Ranking) -> None:
+    """The banks we do not recommend, and why."""
     for review in ranking.worth_asking:
         st.warning(f"Not recommended, worth asking the bank: **{review.bank}**. "
                    f"{review.eligibility.failed[0].detail}")
@@ -174,22 +190,25 @@ def show_steps(plan: EndorsementPlan | NextBanks | FollowUpResult) -> None:
 
 def show_plan(plan: EndorsementPlan) -> None:
     show_overview(plan.overview)
-    st.subheader("First-choice bank")
-    show_bank("Pre-check", plan.first_choice, plan)
-
-    st.subheader("Recommended companion banks")
+    st.subheader("First-choice bank and recommended companion banks")
     count = len(plan.ranking.picks)
     if not count:
         st.warning("No other covered bank fits the published limits. "
                    "Please review the file with a senior officer.")
     elif count < 3:
         st.caption(f"Only {count} other covered bank(s) can be recommended.")
-    show_ranking(plan.ranking, plan)
+    cards = [("First choice", plan.first_choice)]
+    cards += [(f"Companion {place}", review) for place, review in enumerate(plan.ranking.picks, start=1)]
+    show_cards(cards, plan, across=2)
+    show_other_banks(plan.ranking)
 
-    st.subheader("Combined document checklist")
-    show_checklist(plan.checklist)
-    st.subheader("Affordability")
-    (st.success if plan.affordability.within_limit else st.warning)(plan.affordability.detail)
+    left, right = st.columns([3, 2])
+    with left:
+        st.subheader("Combined document checklist")
+        show_checklist(plan.checklist)
+    with right:
+        st.subheader("Affordability")
+        (st.success if plan.affordability.within_limit else st.warning)(plan.affordability.detail)
     show_steps(plan)
 
 
@@ -204,8 +223,11 @@ def show_next(plan: NextBanks) -> None:
                    "results, strengthen the file, or review it with a senior officer.")
     else:
         show_overview(plan.overview)
-    show_ranking(plan.ranking, plan)
-    if plan.ranking.picks:
+    picks = plan.ranking.picks
+    if picks:
+        show_cards([(f"{place}", r) for place, r in enumerate(picks, start=1)], plan, across=len(picks))
+    show_other_banks(plan.ranking)
+    if picks:
         st.markdown("**Checklist for the next banks**")
         show_checklist(plan.checklist)
     show_steps(plan)
@@ -262,8 +284,6 @@ def show_declines(memory: CaseMemory, case: int) -> None:
     """The second turn: endorsed banks, the decline form and the next banks."""
     state = st.session_state
     covered = sorted({row.bank for row in rows})
-    st.header("After endorsement")
-    show_masked(state.get("masked", ()))
     memory.endorsed = st.multiselect(
         "Endorsed so far", covered, key=f"endorsed-{case}",
         help="Banks that already have the file. Add or remove banks to match what you sent.")
@@ -309,6 +329,7 @@ def show_declines(memory: CaseMemory, case: int) -> None:
                 if "pending" in state:
                     st.rerun()
 
+    show_masked(state.get("masked", ()))
     if memory.declines:
         st.caption("Remembered for this case: " + "; ".join(
             f"{d.bank} declined ({', '.join(d.categories)})" for d in memory.declines)
@@ -327,7 +348,6 @@ def show_declines(memory: CaseMemory, case: int) -> None:
 def show_questions(memory: CaseMemory, case: int) -> None:
     """The follow-up box. Bank criteria questions work even before a plan is built."""
     state = st.session_state
-    st.header("Ask a follow-up question")
     plan = state.get("plan")
     st.caption("Examples: Does BDO need a loan administrator for an OFW abroad? What if the term is 15 years?"
                + ("" if plan else " \"What if\" questions need a plan first."))
@@ -382,51 +402,61 @@ def reset_case() -> None:
 start_tracing()
 rows, rules = load_data()
 
-st.title("LoanFit PH")
+st.title("LoanFit :orange[PH]")
 st.caption("Compares a home purchase loan file with published criteria from 6 banks. Decision support "
            "only: banks decide on approval, and the client chooses the bank. Do not enter names or "
            "contact details. Not covered: Chinabank, CTBC Bank and UnionBank.")
 
 case = st.session_state.setdefault("case", 0)
 memory = st.session_state.setdefault("memory", CaseMemory())
-values, rate = show_form(sorted({row.bank for row in rows}), rules["documents"], case)
+with st.sidebar:
+    st.subheader("Client file")
+    values, rate = show_form(sorted({row.bank for row in rows}), rules["documents"], case)
+    build_clicked = st.button("Build the endorsement plan", type="primary", width="stretch")
+    st.button("Reset for a new client", on_click=reset_case, width="stretch")
 
-build, reset = st.columns([1, 1])
-build_clicked = build.button("Build the endorsement plan", type="primary")
-reset.button("Reset for a new client", on_click=reset_case)
+plan_tab, decline_tab, question_tab = st.tabs(
+    ["1. Endorsement plan", "2. After endorsement", "3. Follow-up questions"])
 
-if build_clicked:
-    for old in ("plan", "next", "pending"):  # never leave an old result under a new error
-        st.session_state.pop(old, None)
-    missing = [FIELD_NAMES[name] for name, value in values.items() if value is None]
-    if missing:
-        st.warning(f"Please fill in: {', '.join(missing)}.")
-    else:
-        try:
-            profile = BorrowerProfile(**values)
-        except ValueError as problem:
-            st.warning(str(problem))
+with plan_tab:
+    if build_clicked:
+        for old in ("plan", "next", "pending"):  # never leave an old result under a new error
+            st.session_state.pop(old, None)
+        missing = [FIELD_NAMES[name] for name, value in values.items() if value is None]
+        if missing:
+            st.warning(f"Please fill in: {', '.join(missing)}.")
         else:
-            with st.spinner("Checking the banks and writing the explanation..."):
-                try:
-                    plan = build_plan(profile, rows, rules, rate, memory=memory)
-                except StepError as step:
-                    st.error(f"The plan stopped at this step: {step}. Nothing was guessed. "
-                             "Please try again, or check the bank pages directly.")
-                else:
-                    st.session_state["plan"] = plan
-                    st.session_state["inputs"] = (values, rate)
-                    if not memory.declines:  # start from our suggestion; the officer can edit it
-                        st.session_state[f"endorsed-{case}"] = [
-                            plan.first_choice.bank, *(r.bank for r in plan.ranking.picks)]
+            try:
+                profile = BorrowerProfile(**values)
+            except ValueError as problem:
+                st.warning(str(problem))
+            else:
+                with st.spinner("Checking the banks and writing the explanation..."):
+                    try:
+                        plan = build_plan(profile, rows, rules, rate, memory=memory)
+                    except StepError as step:
+                        st.error(f"The plan stopped at this step: {step}. Nothing was guessed. "
+                                 "Please try again, or check the bank pages directly.")
+                    else:
+                        st.session_state["plan"] = plan
+                        st.session_state["inputs"] = (values, rate)
+                        if not memory.declines:  # start from our suggestion; the officer can edit it
+                            st.session_state[f"endorsed-{case}"] = [
+                                plan.first_choice.bank, *(r.bank for r in plan.ranking.picks)]
 
-if "plan" in st.session_state:
-    st.divider()
-    if st.session_state["inputs"] != (values, rate):
-        st.warning("The form has changed. Build the plan again to update these results.")
-    show_plan(st.session_state["plan"])
-    st.divider()
-    show_declines(memory, case)
+    if "plan" in st.session_state:
+        if st.session_state["inputs"] != (values, rate):
+            st.warning("The form has changed. Build the plan again to update these results.")
+        show_plan(st.session_state["plan"])
+    elif not build_clicked:
+        st.info("Fill in the client file on the left, then click \"Build the endorsement plan\". "
+                "On a phone, open the form with the arrows at the top left.")
 
-st.divider()
-show_questions(memory, case)
+with decline_tab:
+    if "plan" in st.session_state:
+        show_declines(memory, case)
+    else:
+        st.info("Build the endorsement plan first. After a bank declines, record it here to get the next banks.")
+
+with question_tab:
+    show_questions(memory, case)

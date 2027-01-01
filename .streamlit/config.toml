@@ -1,0 +1,16 @@
+# Colors reused from the author's earlier project, LoanSense.
+# Restart Streamlit after changing this file.
+[theme]
+base = "dark"
+primaryColor = "#F54900"
+backgroundColor = "#0A0E1A"
+secondaryBackgroundColor = "#111827"
+textColor = "#E2E8F0"
+linkColor = "#51A2FF"
+borderColor = "#1C2D52"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#111827"
+secondaryBackgroundColor = "#0A0E1A"
+borderColor = "#1C2D52"
