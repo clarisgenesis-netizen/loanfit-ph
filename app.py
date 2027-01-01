@@ -190,7 +190,7 @@ def show_steps(plan: EndorsementPlan | NextBanks | FollowUpResult) -> None:
 
 def show_plan(plan: EndorsementPlan) -> None:
     show_overview(plan.overview)
-    st.subheader("First-choice bank and recommended companion banks")
+    st.subheader("First-choice bank and other recommended banks")
     count = len(plan.ranking.picks)
     if not count:
         st.warning("No other covered bank fits the published limits. "
@@ -198,7 +198,7 @@ def show_plan(plan: EndorsementPlan) -> None:
     elif count < 3:
         st.caption(f"Only {count} other covered bank(s) can be recommended.")
     cards = [("First choice", plan.first_choice)]
-    cards += [(f"Companion {place}", review) for place, review in enumerate(plan.ranking.picks, start=1)]
+    cards += [(f"Recommended {place}", review) for place, review in enumerate(plan.ranking.picks, start=1)]
     show_cards(cards, plan, across=2)
     show_other_banks(plan.ranking)
 
