@@ -37,6 +37,8 @@ Evidence files are in `/evidence`, and their names end with `-2027-01-02.png`.
 - **After fix 1 (correct, but only about BDO):** "it found no published loan-amount limit, which should be confirmed with BDO."
 - **After fix 2 (correct and complete):** names the loan amount for BDO, tenure for BPI and EastWest, age at maturity, income and tenure for PSBank, and income for RCBC, and says that Security Bank fits its published limits.
 
+- **On the public app, after fix 2:** the same two questions, asked in a private window, gave the right limits for all 6 banks (`deployed-app-what-if-after-fixes-2027-01-02.png`).
+
 ## How to read these results
 
 - **The fixes reached what they were aimed at.** The ranking scores did not move, as expected, because Python ranks the banks and neither fix touches that code.
@@ -48,6 +50,7 @@ Evidence files are in `/evidence`, and their names end with `-2027-01-02.png`.
 - Ten repeats of one case is a small sample. 10 of 10 does not prove that the wrong tool can never be chosen. Before the 10 repeats, one single run after fix 1 also used the wrong tool (`s10-trace-after`).
 - Fix 2 has two parts, a tool rule and a reporting rule. They were measured together, with a separate measure for each.
 - `check_limits.py` matches words and looks only at banks that fit. Reading the answers showed what it cannot see: in S19 the answer says that RCBC does not fit, but leaves out that RCBC's own sources conflict (65 or 70 years), so the officer could still ask. The plan screen flags this conflict for the saved borrower, but this follow-up answer did not.
+- The wording still varies. The public app wrote "BDO has no published loan-amount limit to confirm". The limit is right, but the phrase could be misread as "nothing to confirm".
 - S05, S06 and G24 still fail, as in the baseline.
 
 ## Repeat it
