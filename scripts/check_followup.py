@@ -13,6 +13,7 @@ from loanfit.followup import FollowUpAnswer, Toolbox, answer_question
 from loanfit.llm import ModelAnswerError, ModelTurn, ToolCall, embed
 from loanfit.memory import CaseMemory
 from loanfit.profile import BorrowerProfile
+from loanfit.prompts import FOLLOW_UP
 from loanfit.rag import CriteriaIndex, Match, build_passages
 from loanfit.tracing import setup_tracing
 
@@ -110,6 +111,13 @@ out = toolbox(condo).run("check_banks", json.dumps({**same, "term_years": 15}))
 points = next(b["points"] for b in out["banks"] if b["bank"] == "BDO")
 results.append(report("15. Each point names its limit", len(points) == 1 and points[0].startswith("Loan amount: "),
                       str(points)))
+seen = []
+for who in (None, condo):
+    answer_question("Test?", rows, rules, StandInIndex, CaseMemory(), who,
+                    ask=lambda instructions, *rest: seen.append(instructions) or say("refused"))
+results.append(report("16. The model is told when a borrower is saved",
+                      seen[0] == FOLLOW_UP and "OFW, Condo, first-choice bank BDO" in seen[1],
+                      "only when there is one"))
 print(f"\n{sum(results)} of {len(results)} follow-up checks passed.")
 
 # A new term also changes the payment, so checking affordability as well is a good choice.

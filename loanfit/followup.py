@@ -16,7 +16,7 @@ from loanfit.llm import ModelAnswerError, ModelTurn, ask_with_tools
 from loanfit.memory import CaseMemory
 from loanfit.planner import Step, StepLog, compare_all, guard_input, same_blocker_banks
 from loanfit.profile import BorrowerProfile
-from loanfit.prompts import FOLLOW_UP
+from loanfit.prompts import FOLLOW_UP, SAVED_BORROWER
 from loanfit.rag import CriteriaIndex, Passage, find_uncovered_bank
 from loanfit.ranking import rank_banks, review_bank
 from loanfit.tracing import traced
@@ -171,6 +171,15 @@ class Toolbox:
             return {"error": "The tool failed, so there is no result."}
 
 
+def _instructions(profile: BorrowerProfile | None) -> str:
+    """Tell the model that a borrower is saved, so a "what if" question goes to the right tool."""
+    if profile is None:
+        return FOLLOW_UP
+    return FOLLOW_UP + SAVED_BORROWER.format(borrower_type=profile.borrower_type,
+                                             property_type=profile.property_type,
+                                             bank=profile.first_choice_bank)
+
+
 def _summary(result: dict) -> str:
     """One line for the step list and the trace. It never repeats figures or text."""
     if "error" in result:
@@ -233,12 +242,13 @@ def answer_question(
                      {"role": "assistant", "content": earlier_answer}]
     messages.append({"role": "user", "content": question})
     tools = build_tools(box.banks, rules["documents"])
+    instructions = _instructions(profile)
     used: list[str] = []
 
     for _ in range(MAX_TURNS):
         turn = log.run(
             "Choose a tool or answer, with the model",
-            lambda: ask(FOLLOW_UP, messages, tools, FollowUpAnswer),
+            lambda: ask(instructions, messages, tools, FollowUpAnswer),
             lambda t: f"Tools chosen: {', '.join(c.name for c in t.tool_calls)}." if t.tool_calls
             else "Ready to answer.",
         )
