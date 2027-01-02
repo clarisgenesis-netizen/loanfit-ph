@@ -236,6 +236,8 @@ def summarise(results: list[dict]) -> str:
     lines = ["| Check | Passed | Rate | Not passed |", "| --- | --- | --- | --- |"]
     for name in names:
         scored = [(r["id"], r["checks"][name]) for r in results if r.get("checks", {}).get(name) is not None]
+        if not scored:  # no case in this run has this check, for example S10 alone has no required notes
+            continue
         good = sum(ok for _, ok in scored)
         missed = ", ".join(i for i, ok in scored if not ok) or "none"
         lines.append(f"| {name.replace('_', ' ')} | {good} of {len(scored)} | {good / len(scored):.0%} | {missed} |")
