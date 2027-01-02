@@ -103,7 +103,8 @@ def compare(
             results.append(Comparison(False, f"{bank} publishes no {limit.name}. Confirm with the bank."))
         else:
             easier = ours > theirs if limit.is_maximum else ours < theirs
-            how = "easier than" if easier else "the same as" if ours == theirs else "stricter than"
+            # Neutral words: "easier" could make an officer or a client expect an easier approval.
+            how = "the same as" if ours == theirs else "higher than" if ours > theirs else "lower than"
             text = (f"{bank}'s {limit.name} is {limit.show(ours)}, "
                     f"{how} {decline.bank}'s {limit.show(theirs)}.")
             results.append(Comparison(not easier, text))

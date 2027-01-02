@@ -1,0 +1,377 @@
+{
+  "key": {
+    "P1": [
+      "E"
+    ],
+    "S03": [
+      "E"
+    ],
+    "S06": [
+      "E"
+    ],
+    "S10": [
+      "E"
+    ],
+    "S17": [
+      "E"
+    ]
+  },
+  "results": [
+    {
+      "id": "P1",
+      "variant": "E",
+      "run": 1,
+      "seconds": 3.8,
+      "overview": "The estimated payment of PHP 25,093 plus debts of PHP 0 is 29.5% of gross income, within our assumed limit of 35%.",
+      "explanations": {
+        "BPI": "The borrower fits BPI’s published limits for age at maturity, income, loan amount and loan term; its tenure limit is not published, so confirm it with the bank. Prepare the COE, latest 3 months’ payslips and latest ITR, and obtain authorization letters for verification.",
+        "Security Bank": "The borrower fits Security Bank’s published limits for age at maturity, income, tenure, loan amount and loan term. Prepare any one of: COE, latest ITR, latest 3 months’ payslips or latest 3 months’ bank statements.",
+        "BDO": "The borrower fits BDO’s published limits for age at maturity, income, tenure, loan amount and loan term. Prepare the latest 3 months’ payslips, COE and latest ITR.",
+        "RCBC": "The borrower fits RCBC’s published limits for income, tenure, loan amount and loan term, and its age limit is 65. Prepare the COE, latest 3 months’ payslips and latest ITR."
+      },
+      "words_per_bank": 34.0,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "P1",
+      "variant": "E",
+      "run": 2,
+      "seconds": 3.0,
+      "overview": "The estimated payment of PHP 25,093 plus debts of PHP 0 is 29.5% of gross income, within our assumed limit of 35%. The client's first choice, BPI, fits the published limits, but its tenure minimum is not published and should be confirmed.",
+      "explanations": {
+        "BPI": "The client fits BPI's published age, income, loan amount and term limits. Its tenure minimum is not published, so confirm it with the bank; authorization letters to verify are needed, and prepare the COE, latest 3 months of payslips and latest ITR or signed BIR Form 2316.",
+        "Security Bank": "The client fits Security Bank's published limits for age, income, tenure, loan amount and term. Prepare any one of a COE, latest ITR or signed BIR Form 2316, latest 3 months of payslips, or latest 3 months of bank statements.",
+        "BDO": "The client fits BDO's published limits for age, income, tenure, loan amount and term. Prepare the latest 3 months of payslips, COE and latest ITR or signed BIR Form 2316.",
+        "RCBC": "The client fits RCBC's published limits for age, income, tenure, loan amount and term. Prepare the COE, latest 3 months of payslips and latest ITR or signed BIR Form 2316."
+      },
+      "words_per_bank": 36.8,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "P1",
+      "variant": "E",
+      "run": 3,
+      "seconds": 2.8,
+      "overview": "Estimated payment of PHP 25,093 plus debts of PHP 0 is 29.5% of gross income, within our assumed limit of 35%. The client's first choice, BPI, fits the published limits, but its tenure limit is not published.",
+      "explanations": {
+        "BPI": "The client fits BPI's published limits for age, income, loan amount and term. Its tenure limit is not published, so confirm it with the bank; prepare a COE, latest 3 months' payslips and latest ITR, and obtain the authorization letters needed for verification.",
+        "Security Bank": "The client fits Security Bank's published limits for age, income, tenure, loan amount and term. Prepare any 1 of: a COE, latest ITR, latest 3 months' payslips or latest 3 months' bank statements.",
+        "BDO": "The client fits BDO's published limits for age, income, tenure, loan amount and term. Prepare latest 3 months' payslips, a COE and latest ITR.",
+        "RCBC": "The client fits RCBC's published limits for age, income, tenure, loan amount and term. Prepare a COE, latest 3 months' payslips and latest ITR."
+      },
+      "words_per_bank": 31.0,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S03",
+      "variant": "E",
+      "run": 1,
+      "seconds": 2.7,
+      "overview": "Estimated payment of PHP 20,911 plus debts of PHP 0 is 29.9% of gross income, within our assumed limit of 35%; no loan amount is given. The client's first choice, Security Bank, fits its published limits.",
+      "explanations": {
+        "Security Bank": "The client fits Security Bank's published limits for age, income, tenure, loan amount and term. Prepare the latest 6 months of payslips to credit commission income.",
+        "BDO": "The client fits BDO's published limits for age, income, tenure, loan amount and term. Confirm what proof is needed for commission income.",
+        "RCBC": "The client fits RCBC's published limits for age, income, tenure, loan amount and term. Confirm what proof is needed for commission income.",
+        "BPI": "The client fits BPI's published limits for age, income, loan amount and term, but its tenure limit is not published, so confirm it with the bank. Confirm the authorization letters to verify, and prepare a COE stating commissions received and any receivable, and a bank statement showing commissions."
+      },
+      "words_per_bank": 29.5,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S03",
+      "variant": "E",
+      "run": 2,
+      "seconds": 2.6,
+      "overview": "The estimated payment plus debts is 29.9% of gross income, within our assumed limit of 35%, but no loan amount within that limit is given.",
+      "explanations": {
+        "Security Bank": "The client fits Security Bank’s published limits for age, income, tenure, loan amount and term. Prepare the latest 6 months of payslips to credit commission income.",
+        "BDO": "The client fits BDO’s published limits for age, income, tenure, loan amount and term. Confirm what proof of commission is needed, and prepare the latest 3 months of payslips, COE with income and latest ITR.",
+        "RCBC": "The client fits RCBC’s published limits for age, income, tenure, loan amount and term. Confirm what proof of commission is needed.",
+        "BPI": "The client fits BPI’s published limits for age, income, loan amount and term, but its tenure limit is not published, so confirm it with the bank. Prepare a COE stating commissions received and any receivable, a bank statement showing commissions, and authorization letters to verify."
+      },
+      "words_per_bank": 31.8,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S03",
+      "variant": "E",
+      "run": 3,
+      "seconds": 3.1,
+      "overview": "The estimated payment of PHP 20,911 plus debts of PHP 0 is 29.9% of gross income, within our assumed limit of 35%; no loan amount within that limit is stated. The client’s first choice, Security Bank, fits its published limits.",
+      "explanations": {
+        "Security Bank": "The client fits Security Bank’s published limits for age, income, tenure, loan amount and term. Prepare payslips for the latest 6 months.",
+        "BDO": "The client fits BDO’s published limits for age, income, tenure, loan amount and term. Confirm what proof is needed for commission income.",
+        "RCBC": "The client fits RCBC’s published limits for age, income, tenure, loan amount and term. Confirm what proof is needed for commission income.",
+        "BPI": "The client fits BPI’s published limits for age, income, loan amount and term, but its tenure limit is not published, so confirm it with the bank. Confirm the authorization letters to verify, and prepare a COE stating commissions received and any receivable, plus a bank statement showing commissions."
+      },
+      "words_per_bank": 28.5,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S06",
+      "variant": "E",
+      "run": 1,
+      "seconds": 2.8,
+      "overview": "The affordability text gives a 39.8% estimated payment ratio against our 35% limit; a loan of about PHP 1,457,601 would stay within it. The client's first choice, BPI, does not fit because the estimated payment ratio exceeds our limit.",
+      "explanations": {
+        "BPI": "The client fits BPI's published limits for age, income, loan amount and term; its minimum tenure is not published, so confirm it with the bank. Verify the authorization letters.",
+        "RCBC": "The client fits RCBC's published limits for age, income, tenure, loan amount and term; confirm that the bank counts the co-borrower's income.",
+        "EastWest": "The client fits EastWest's published limits for age, income, loan amount and term; confirm that the bank counts the co-borrower's income and confirm its unpublished tenure limit. Prepare a COE stating the position and length of service.",
+        "PSBank": "The client fits PSBank's published limits for loan amount and term. Confirm its unpublished age, income and tenure limits."
+      },
+      "words_per_bank": 26.8,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S06",
+      "variant": "E",
+      "run": 2,
+      "seconds": 2.9,
+      "overview": "The affordability text gives 39.8% against our 35% limit; a loan of about PHP 1,457,601 would stay within it. The client's first choice, BPI, does not fit the affordability limit: the estimated payment plus debts is 39.8%, above 35%.",
+      "explanations": {
+        "BPI": "The borrower meets BPI's published age, income, loan amount and term limits, but the minimum tenure is not published, so confirm it with the bank. Verify the authorization letters.",
+        "RCBC": "The borrower meets RCBC's published age, income, tenure, loan amount and term limits; confirm that the bank counts the co-borrower's income. No documents are currently listed to prepare.",
+        "EastWest": "The borrower meets EastWest's published age, income, loan amount and term limits, but tenure is not published, so confirm it with the bank; also confirm that the bank counts the co-borrower's income. Prepare a COE stating the position and length of service.",
+        "PSBank": "The borrower meets PSBank's published loan amount and term limits; age, income and tenure limits are not published, so confirm them with the bank. No documents are currently listed to prepare."
+      },
+      "words_per_bank": 32.5,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S06",
+      "variant": "E",
+      "run": 3,
+      "seconds": 2.9,
+      "overview": "The affordability text says a loan of about PHP 1,457,601 would stay within our 35% limit, compared with the estimated payment and debts at 39.8%. The client's first choice, BPI, does not fit because its tenure limit is not published. No bank declined.",
+      "explanations": {
+        "BPI": "The client fits BPI’s published age, income, loan amount and term limits; its tenure limit is not published, so confirm it with the bank. Verify authorization letters.",
+        "RCBC": "The client fits RCBC’s published age, income, tenure, loan amount and term limits; confirm that the bank counts the co-borrower’s income.",
+        "EastWest": "The client fits EastWest’s published age, income, loan amount and term limits; confirm that the bank counts the co-borrower’s income and confirm its unpublished tenure limit. The COE must state the position and length of service.",
+        "PSBank": "The client fits PSBank’s published loan amount and term limits; confirm its unpublished age, income and tenure limits."
+      },
+      "words_per_bank": 25.5,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S10",
+      "variant": "E",
+      "run": 1,
+      "seconds": 3.0,
+      "overview": "The estimated payment of PHP 23,154 plus debts of PHP 0 is 25.7% of gross income, within our assumed limit of 35%. The client's first choice, BDO, does not fit because 25 years is over the maximum of 15 years for a condo.",
+      "explanations": {
+        "BDO": "The borrower fits BDO's published age, income and tenure limits, but 25 years exceeds the maximum of 15 years for a condo. The loan amount limit is not published, so confirm it with the bank; if the borrower is abroad at application, arrange a loan administrator.",
+        "BPI": "The borrower fits BPI's published age, income, loan amount and term limits. Its tenure limit is not published, so confirm it with the bank; prepare attorney-in-fact or loan administrator details with valid IDs and authorization letters to verify.",
+        "PSBank": "The borrower meets PSBank's published loan amount and term limits. Its age, income and tenure limits are not published, so confirm them with the bank; if providing a non-consularized COE, also provide payslips or remittance proof, as an ITR alone is not enough."
+      },
+      "words_per_bank": 42.3,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S10",
+      "variant": "E",
+      "run": 2,
+      "seconds": 2.7,
+      "overview": "The estimated payment of PHP 23,154 plus debts of PHP 0 is 25.7% of gross income, within our assumed limit of 35%; no loan amount within that limit is stated. The client's first choice, BDO, does not fit because 25 years exceeds its maximum of 15 years for a condo.",
+      "explanations": {
+        "BDO": "The client's first choice does not fit: its maximum term for a condo is 15 years, below the 25-year term. Confirm the unpublished loan amount limit with the bank; if the borrower is abroad at application, arrange a loan administrator.",
+        "BPI": "This fits the published age, income, loan amount and term limits; the tenure limit is not published, so confirm it with the bank. Arrange attorney-in-fact or loan administrator details with valid IDs and authorization letters to verify.",
+        "PSBank": "This fits the published loan amount and term limits; age, income and tenure limits are not published, so confirm them with the bank. If a COE is not consularized, prepare payslips or remittance proof; an ITR alone is not enough."
+      },
+      "words_per_bank": 39.0,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S10",
+      "variant": "E",
+      "run": 3,
+      "seconds": 2.9,
+      "overview": "The affordability estimate of PHP 23,154 plus debts of PHP 0 is 25.7% of gross income, within our assumed limit of 35%, but no loan amount within that limit is stated. The client's first choice, BDO, does not fit because 25 years exceeds its 15-year maximum for a condo.",
+      "explanations": {
+        "BDO": "The 25-year term exceeds BDO’s 15-year maximum for condos, so it does not fit; its loan amount limit is not published, so confirm it with the bank. If the borrower is abroad at application, a loan administrator is needed.",
+        "BPI": "The client fits BPI’s published limits for age, income, loan amount and term; its tenure limit is not published, so confirm it with the bank. Prepare attorney-in-fact or loan administrator details with valid IDs and authorization letters to verify.",
+        "PSBank": "The client meets PSBank’s published minimum loan amount and maximum term; age, income and tenure limits are not published, so confirm them with the bank. A non-consularized COE must come with payslips or remittance proof; an ITR alone is not enough."
+      },
+      "words_per_bank": 39.7,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S17",
+      "variant": "E",
+      "run": 1,
+      "seconds": 2.7,
+      "overview": "Affordability is 33.1%, within our assumed limit of 35%; no loan amount within that limit is stated. The client's first choice, BDO, does not fit because of income. BDO declined for income; BPI also declined, but its reason is unknown.",
+      "explanations": {
+        "RCBC": "The client fits RCBC's published limits for age, income, tenure, loan amount and term. Compared with BDO's income decline, RCBC's minimum income is PHP 40,000, lower than BDO's PHP 50,000.",
+        "EastWest": "The client fits EastWest's published limits for age, income, loan amount and term; its minimum tenure is not published, so confirm it with the bank. Compared with BDO's income decline, EastWest's minimum income is PHP 40,000, lower than BDO's PHP 50,000; confirm that the COE states the position and length of service.",
+        "PSBank": "The client fits PSBank's published limits for loan amount and term; its age, income and tenure limits are not published, so confirm them with the bank. Compared with BDO's income decline, PSBank publishes no minimum income, so confirm it with the bank."
+      },
+      "words_per_bank": 41.3,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S17",
+      "variant": "E",
+      "run": 2,
+      "seconds": 3.5,
+      "overview": "Estimated payment of PHP 24,847 plus debts of PHP 0 is 33.1% of gross income, within our assumed limit of 35%; no loan amount is given for that limit. The client’s first choice, BDO, does not fit because of income; BPI also declined for an unknown reason. Recommended banks are RCBC, EastWest and PSBank.",
+      "explanations": {
+        "RCBC": "The client fits RCBC’s published limits for age at maturity, income, tenure, loan amount and loan term; its minimum income of PHP 40,000 is lower than BDO’s PHP 50,000. Confirm the age limit with the bank because sources differ; prepare the certificate of employment and compensation, latest 3 months’ payslips and latest ITR.",
+        "EastWest": "The client fits EastWest’s published limits for age at maturity, income, loan amount and loan term; its minimum income of PHP 40,000 is lower than BDO’s PHP 50,000. Confirm the unpublished tenure limit with the bank; the COE must state the position and length of service.",
+        "PSBank": "The client fits PSBank’s published limits for loan amount and loan term; it publishes no minimum income, so confirm that with the bank, as well as its unpublished age and tenure limits. Its published minimum loan amount of PHP 500,000 is lower than BDO’s income requirement as a blocker; prepare the latest COE and ITR or BIR Form 2316 or 2306."
+      },
+      "words_per_bank": 53.3,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [
+          "RCBC: Age at maturity"
+        ],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    },
+    {
+      "id": "S17",
+      "variant": "E",
+      "run": 3,
+      "seconds": 2.8,
+      "overview": "Estimated payment of PHP 24,847 plus debts of PHP 0 is 33.1% of gross income, within our assumed limit of 35%. The first choice, BDO, does not fit because of income; its minimum income is PHP 50,000, while the recommended banks RCBC and EastWest require PHP 40,000, and PSBank publishes no minimum income. BPI declined for an unknown reason.",
+      "explanations": {
+        "RCBC": "The borrower fits RCBC’s published limits for age, income, tenure, loan amount and term. Its minimum income of PHP 40,000 is lower than BDO’s PHP 50,000; no further checks or documents are noted.",
+        "EastWest": "The borrower fits EastWest’s published limits for age, income, loan amount and term, and its minimum income of PHP 40,000 is lower than BDO’s PHP 50,000. Confirm the unpublished tenure limit with the bank; the COE must state the position and length of service.",
+        "PSBank": "The borrower fits PSBank’s published limits for loan amount and term, and it publishes no minimum income, unlike BDO’s PHP 50,000 minimum; confirm its age, income and tenure limits with the bank."
+      },
+      "words_per_bank": 36.3,
+      "problems": {
+        "every bank explained with valid sources": [],
+        "needed confirmations mentioned": [],
+        "no needless confirmation": [],
+        "missing documents named": [],
+        "summary covers the main problem": [],
+        "no internal wording": [],
+        "no number outside the facts": [],
+        "no broken wording rule": []
+      }
+    }
+  ]
+}
