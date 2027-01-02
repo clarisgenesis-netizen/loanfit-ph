@@ -31,8 +31,13 @@ All borrowers and decline reasons are synthetic. No employer or client data is u
 - **Required notes:** the warning the reviewer asked for is shown (S03, S05, S06).
 - **Tool selection:** the follow-up question used the expected tool.
 - **Limits to confirm (`check_limits.py`):** reads the 7 saved what-if answers that need `check_banks`. An answer from the wrong tool is scored too. It fails an answer that calls a published limit unpublished, or that leaves out a limit the officer must confirm. Added on 2 January 2027, after the baseline and before the fix, because no earlier check could see the error in S10. The same script scores the saved answers from before and after the fix. It matches words, so the 7 answers are also read by hand.
+- **Repeats (`--repeat N`):** runs the same case N times and reports every result, because the model's tool choice can change between runs.
 - **Target:** companion-bank match rate of 80% or more on S01 to S20.
 
 ## Limitation
 
 The app and most expected answers follow the same written rule, so a high match rate mainly shows that the code applies the rule correctly. The reviewer's changes are the independent part of the test.
+
+## Results
+
+The before-and-after comparison of the two fixes is in `results/before-after.md`. File labels: `baseline`, `after-fix` (fix 1) and `after-fix2` (fix 2).
