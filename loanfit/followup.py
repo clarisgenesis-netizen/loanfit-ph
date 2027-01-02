@@ -132,7 +132,9 @@ class Toolbox:
             "companion_banks_in_order": [r.bank for r in ranking.picks],
             "banks": [{
                 "bank": r.bank, "result": r.eligibility.status,
-                "points": [c.detail for c in r.eligibility.checks if c.result == "fail" or c.confirm],
+                # The name matters: "No published limit found" alone does not say which limit it means.
+                "points": [f"{c.name}: {c.detail}" for c in r.eligibility.checks
+                           if c.result == "fail" or c.confirm],
             } for r in reviews],
         }
 

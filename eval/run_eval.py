@@ -5,6 +5,7 @@
 
 --limit N     run only N cases, spread across the set
 --ids A,B     run only these cases
+--repeat N    run each case N times, to see how often the result changes
 --label NAME  used in the file names, for example baseline or after-fix
 --simulated   a stand-in replaces the model and the search, so there are no API calls
 Results go to eval/results as JSON (everything) and Markdown (the summary table).
@@ -253,6 +254,7 @@ def main() -> None:
     parser.add_argument("set", choices=("golden", "scenarios"))
     parser.add_argument("--limit", type=int)
     parser.add_argument("--ids")
+    parser.add_argument("--repeat", type=int, default=1)
     parser.add_argument("--label", default="run")
     parser.add_argument("--simulated", action="store_true")
     args = parser.parse_args()
@@ -261,6 +263,7 @@ def main() -> None:
     cases = choose(json.loads((HERE / file).read_text(encoding="utf-8")), args.limit, args.ids)
     if not cases:
         sys.exit("No cases match.")
+    cases = [case for case in cases for _ in range(args.repeat)]
     logging.disable(logging.CRITICAL)
     if args.simulated:
         index, ask, read = StandInIndex(), stand_in_ask, stand_in_read

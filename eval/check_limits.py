@@ -5,7 +5,7 @@
 It makes no API calls and never changes the saved results, so the same check can score
 the answers from before and after a fix. Output: eval/results/<label>-limits.md
 
-Two questions for each answer that came from check_banks:
+Two questions for each answer to a "what if" question that needs check_banks:
 1. wrong limit:  does it say that a limit is unpublished, or needs confirming, when the bank publishes it?
 2. limits named: for each bank that fits with limits to confirm, does it name every one of those limits?
 """
@@ -84,13 +84,14 @@ def main() -> None:
     lines, no_wrong, all_named, scored = [], 0, 0, 0
     for result in saved:
         case = cases[result["id"]]
-        if "follow_up_change" not in case or "check_banks" not in result.get("tools", []):
+        if "follow_up_change" not in case or "answer" not in result:
             continue
+        # An answer from the wrong tool is scored too, so a failure never drops out of the total.
         wrong, missing = check_answer(result["answer"], true_limits(case))
         scored, no_wrong, all_named = scored + 1, no_wrong + (not wrong), all_named + (not missing)
         lines.append(f"| {case['id']} | {'; '.join(wrong) or 'none'} | {'; '.join(missing) or 'none'} |")
     if not scored:
-        sys.exit("No saved answer used check_banks.")
+        sys.exit("No what-if answers to score.")
 
     table = "\n".join([
         "| Check | Passed |", "| --- | --- |",

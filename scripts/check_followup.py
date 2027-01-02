@@ -103,6 +103,13 @@ for number in range(5):
     memory.remember_question(f"Question {number}", "Answer")
 results.append(report("14. Only the last 3 questions are kept", [q for q, _ in memory.questions] ==
                       ["Question 2", "Question 3", "Question 4"], str(len(memory.questions))))
+# Scenario S10: the tool once sent "No published limit found" without saying which limit it meant.
+condo = BorrowerProfile("BDO", "Condo", 3_000_000, 25, "OFW", 41, 5, 90_000,
+                        documents_on_hand=("employment_contract", "remittance_3m"), ofw_type="Land-based")
+out = toolbox(condo).run("check_banks", json.dumps({**same, "term_years": 15}))
+points = next(b["points"] for b in out["banks"] if b["bank"] == "BDO")
+results.append(report("15. Each point names its limit", len(points) == 1 and points[0].startswith("Loan amount: "),
+                      str(points)))
 print(f"\n{sum(results)} of {len(results)} follow-up checks passed.")
 
 # A new term also changes the payment, so checking affordability as well is a good choice.
